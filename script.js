@@ -17,7 +17,149 @@ startButton.addEventListener("click", function () {
     gameStarted = true;
 
     resizeGame();
+
 });
+
+
+// ====================
+// FICHE DU PERSONNAGE
+// ====================
+
+const profileCard = document.getElementById("profile-card");
+
+const profileButton = document.getElementById("profile-button");
+
+const profileModal = document.getElementById("profile-modal");
+
+const closeProfileButton = document.getElementById("close-profile");
+
+const resumeButton = document.getElementById("resume-button");
+
+const gameProfileContainer =
+    document.getElementById("game-profile-container");
+
+const startProfileContainer =
+    document.getElementById("start-profile-container");
+
+let profileOpen = false;
+
+
+// ==========================
+// CALCUL AUTOMATIQUE DE L'ÂGE
+// ==========================
+
+function updateAge() {
+
+    const birthDate = new Date(2001, 7, 27);
+
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const monthDifference =
+        today.getMonth() - birthDate.getMonth();
+
+    if (
+
+        monthDifference < 0 ||
+
+        (
+            monthDifference === 0 &&
+            today.getDate() < birthDate.getDate()
+        )
+
+    ) {
+
+        age--;
+
+    }
+
+    document.getElementById("profile-age").textContent =
+        age + " ans";
+
+}
+
+updateAge();
+
+
+// ====================
+// OUVERTURE DU PROFIL
+// ====================
+
+function openProfile() {
+
+    if (!gameStarted || profileOpen) {
+
+        return;
+
+    }
+
+    profileOpen = true;
+
+    clearKeys();
+
+    animatePlayer(false);
+
+    questArrow.style.display = "none";
+
+    interactionMessage.style.display = "none";
+
+    // Déplace la fiche de l'accueil
+    // vers la fenêtre de profil.
+
+    gameProfileContainer.appendChild(profileCard);
+
+    profileModal.showModal();
+
+    closeProfileButton.focus();
+
+}
+
+
+// ====================
+// FERMETURE DU PROFIL
+// ====================
+
+function closeProfile() {
+
+    if (!profileOpen) {
+
+        return;
+
+    }
+
+    profileModal.close();
+
+}
+
+
+// Lorsque la fenêtre est fermée,
+// le personnage peut de nouveau bouger.
+
+profileModal.addEventListener("close", function () {
+
+    profileOpen = false;
+
+    startProfileContainer.appendChild(profileCard);
+
+    clearKeys();
+
+    updateInteractions();
+
+    updateQuestArrow();
+
+    profileButton.focus();
+
+});
+
+
+// BOUTONS DU PROFIL
+
+profileButton.addEventListener("click", openProfile);
+
+closeProfileButton.addEventListener("click", closeProfile);
+
+resumeButton.addEventListener("click", closeProfile);
 
 
 // ==========
@@ -25,6 +167,7 @@ startButton.addEventListener("click", function () {
 // ==========
 
 const player = document.getElementById("player");
+
 const playerImage = player.querySelector("img");
 
 let playerX = 410;
@@ -39,6 +182,20 @@ const mapHeight = 600;
 const speed = 3;
 
 const keys = {};
+
+
+// Permet de réinitialiser les touches
+// lorsque le jeu est mis en pause.
+
+function clearKeys() {
+
+    Object.keys(keys).forEach(function (key) {
+
+        keys[key] = false;
+
+    });
+
+}
 
 
 // =======
@@ -70,6 +227,7 @@ const sprites = {
         "images/player-right-2.png",
         "images/player-right-3.png"
     ]
+
 };
 
 
@@ -78,6 +236,7 @@ const sprites = {
 // =========
 
 let currentFrame = 0;
+
 let lastAnimationTime = 0;
 
 let direction = "down";
@@ -101,6 +260,7 @@ const dialogueText =
 let dialogueOpen = false;
 
 let activeQuest = null;
+
 let dialoguePage = 0;
 
 let nearQuest = null;
@@ -112,8 +272,6 @@ let nearQuest = null;
 
 const questArrow =
     document.getElementById("quest-arrow");
-
-// Distance entre le personnage et le chevron
 
 const arrowDistance = 70;
 
@@ -158,9 +316,10 @@ const quests = [
 
             "<strong>LYCÉE — 2019</strong><br><br>" +
             "Obtention du Baccalauréat général.<br>" +
-            "🌎 Échange linguistique à Boston."
+            "Échange linguistique à Boston."
 
         ]
+
     },
 
 
@@ -198,9 +357,11 @@ const quests = [
 
             "<strong>CY CERGY PARIS UNIVERSITÉ — 2021–2024</strong><br><br>" +
             "Licence Langues Étrangères Appliquées.<br>" +
-            "• 🇬🇧 Anglais   • 🇪🇸 Espagnol"
+            "• Anglais<br>" +
+            "• Espagnol"
 
         ]
+
     },
 
 
@@ -249,6 +410,7 @@ const quests = [
             "• Organisation et coordination de projets"
 
         ]
+
     },
 
 
@@ -291,6 +453,7 @@ const quests = [
             "• Outils numériques et suivi des réservations"
 
         ]
+
     },
 
 
@@ -327,11 +490,12 @@ const quests = [
         dialogues: [
 
             "<strong>UNIVERSITÉ MONTPELLIER 3 — 2024–2026</strong><br><br>" +
-            "<strong>Master à distance 💻</strong><br>" +
+            "<strong>Master à distance</strong><br>" +
             "Septembre 2024 → Juin 2026<br><br>" +
             "Sociolinguistique et Gestion Éducative et Politique des Plurilinguismes"
 
         ]
+
     },
 
 
@@ -376,6 +540,7 @@ const quests = [
             "• Gestion d'un portefeuille B2B"
 
         ]
+
     }
 
 ];
@@ -482,6 +647,7 @@ function touchesCollision(nextX, nextY, collision) {
         playerHitbox.bottom > collision.top
 
     );
+
 }
 
 
@@ -494,6 +660,7 @@ function canMove(nextX, nextY) {
         return touchesCollision(nextX, nextY, collision);
 
     });
+
 }
 
 
@@ -511,6 +678,7 @@ function touchesInteraction(zone) {
         playerY + playerHeight > zone.top
 
     );
+
 }
 
 
@@ -524,7 +692,7 @@ function updateInteractions() {
 
     const currentQuest = getCurrentQuest();
 
-    // Priorité à l'objectif actuel s'il est accessible.
+    // Priorité à l'objectif actuel.
 
     if (nearbyQuests.includes(currentQuest)) {
 
@@ -537,7 +705,7 @@ function updateInteractions() {
     }
 
 
-    if (nearQuest && !dialogueOpen) {
+    if (nearQuest && !dialogueOpen && !profileOpen) {
 
         interactionMessage.style.display = "block";
 
@@ -546,6 +714,7 @@ function updateInteractions() {
         interactionMessage.style.display = "none";
 
     }
+
 }
 
 
@@ -572,18 +741,19 @@ function updateQuestArrow() {
 
     const currentQuest = getCurrentQuest();
 
-
     // Masquer le chevron si :
     // - le jeu n'a pas commencé ;
     // - toutes les quêtes sont terminées ;
     // - un dialogue est ouvert ;
-    // - le personnage est arrivé au bon établissement.
+    // - le profil est ouvert ;
+    // - le personnage est arrivé à destination.
 
     if (
 
         !gameStarted ||
         !currentQuest ||
         dialogueOpen ||
+        profileOpen ||
         touchesInteraction(currentQuest.interaction)
 
     ) {
@@ -591,18 +761,21 @@ function updateQuestArrow() {
         questArrow.style.display = "none";
 
         return;
+
     }
 
 
     // Centre du personnage
 
     const centerX = playerX + playerWidth / 2;
+
     const centerY = playerY + playerHeight / 2;
 
 
     // Distance jusqu'à l'objectif
 
     const dx = currentQuest.target.x - centerX;
+
     const dy = currentQuest.target.y - centerY;
 
 
@@ -623,6 +796,7 @@ function updateQuestArrow() {
     // Position de l'élément HTML
 
     questArrow.style.left = (arrowX - 16) + "px";
+
     questArrow.style.top = (arrowY - 16) + "px";
 
 
@@ -640,6 +814,7 @@ function updateQuestArrow() {
     // Affichage
 
     questArrow.style.display = "block";
+
 }
 
 
@@ -662,6 +837,7 @@ function openDialogue(quest) {
     questArrow.style.display = "none";
 
     displayDialoguePage();
+
 }
 
 
@@ -686,8 +862,8 @@ function displayDialoguePage() {
 
     }
 
-
     dialogueText.innerHTML = content;
+
 }
 
 
@@ -711,7 +887,6 @@ function closeDialogue(validateQuest = false) {
 
     }
 
-
     dialogueBox.style.display = "none";
 
     dialogueOpen = false;
@@ -723,6 +898,7 @@ function closeDialogue(validateQuest = false) {
     updateInteractions();
 
     updateQuestArrow();
+
 }
 
 
@@ -732,8 +908,10 @@ function closeDialogue(validateQuest = false) {
 
 function interact() {
 
-    if (!gameStarted) {
+    if (!gameStarted || profileOpen) {
+
         return;
+
     }
 
 
@@ -754,6 +932,7 @@ function interact() {
         }
 
         return;
+
     }
 
 
@@ -764,6 +943,7 @@ function interact() {
         openDialogue(nearQuest);
 
     }
+
 }
 
 
@@ -789,16 +969,56 @@ const movementKeys = [
 document.addEventListener("keydown", function (event) {
 
     if (!gameStarted) {
-        return;
-    }
 
+        return;
+
+    }
 
     const key = event.key.length === 1
         ? event.key.toLowerCase()
         : event.key;
 
 
-    // Touche E
+    // ======================
+    // TOUCHE C — PROFIL
+    // ======================
+
+    if (key === "c") {
+
+        if (!event.repeat) {
+
+            event.preventDefault();
+
+            if (profileOpen) {
+
+                closeProfile();
+
+            } else {
+
+                openProfile();
+
+            }
+
+        }
+
+        return;
+
+    }
+
+
+    // Bloquer les commandes du jeu
+    // lorsque la fiche est ouverte.
+
+    if (profileOpen) {
+
+        return;
+
+    }
+
+
+    // ======================
+    // TOUCHE E — INTERACTION
+    // ======================
 
     if (key === "e") {
 
@@ -809,10 +1029,11 @@ document.addEventListener("keydown", function (event) {
         }
 
         return;
+
     }
 
 
-    // Touches de déplacement
+    // TOUCHES DE DÉPLACEMENT
 
     if (movementKeys.includes(key)) {
 
@@ -831,6 +1052,7 @@ document.addEventListener("keydown", function (event) {
         }
 
         keys[key] = true;
+
     }
 
 });
@@ -854,15 +1076,7 @@ document.addEventListener("keyup", function (event) {
 // Évite qu'une touche reste bloquée
 // lorsque le joueur quitte la fenêtre.
 
-window.addEventListener("blur", function () {
-
-    Object.keys(keys).forEach(function (key) {
-
-        keys[key] = false;
-
-    });
-
-});
+window.addEventListener("blur", clearKeys);
 
 
 // ========================
@@ -871,18 +1085,17 @@ window.addEventListener("blur", function () {
 
 function animatePlayer(moving) {
 
-    if (!moving || dialogueOpen) {
+    if (!moving || dialogueOpen || profileOpen) {
 
         currentFrame = 0;
 
         playerImage.src = sprites[direction][0];
 
         return;
+
     }
 
-
     const now = Date.now();
-
 
     if (now - lastAnimationTime > animationSpeed) {
 
@@ -895,10 +1108,11 @@ function animatePlayer(moving) {
         }
 
         lastAnimationTime = now;
+
     }
 
-
     playerImage.src = sprites[direction][currentFrame];
+
 }
 
 
@@ -931,11 +1145,15 @@ function movePlayer(timestamp) {
     lastFrameTime = timestamp;
 
 
-    if (!gameStarted) {
+    // Met le jeu en pause pendant
+    // l'affichage du profil.
+
+    if (!gameStarted || profileOpen) {
 
         requestAnimationFrame(movePlayer);
 
         return;
+
     }
 
 
@@ -995,12 +1213,14 @@ function movePlayer(timestamp) {
     }
 
     dx *= frameScale;
+
     dy *= frameScale;
 
 
     // Ancienne position du personnage.
 
     const previousX = playerX;
+
     const previousY = playerY;
 
 
@@ -1079,6 +1299,7 @@ function movePlayer(timestamp) {
     // Image suivante
 
     requestAnimationFrame(movePlayer);
+
 }
 
 
@@ -1089,11 +1310,10 @@ function movePlayer(timestamp) {
 function resizeGame() {
 
     const largeurDisponible =
-        window.innerWidth - 20;
+        Math.max(1, gameScreen.clientWidth - 20);
 
     const hauteurDisponible =
-        window.innerHeight - 20;
-
+        Math.max(1, gameScreen.clientHeight - 20);
 
     const scaleX =
         largeurDisponible / mapWidth;
@@ -1101,13 +1321,29 @@ function resizeGame() {
     const scaleY =
         hauteurDisponible / mapHeight;
 
-
     const scale = Math.min(scaleX, scaleY, 1);
 
-
     map.style.transform = `scale(${scale})`;
-}
 
+
+    // Position du bouton Profil par rapport
+    // au coin supérieur gauche de la carte.
+
+    if (gameStarted) {
+
+        const mapRect = map.getBoundingClientRect();
+
+        const screenRect = gameScreen.getBoundingClientRect();
+
+        profileButton.style.left =
+            (mapRect.left - screenRect.left + 8) + "px";
+
+        profileButton.style.top =
+            (mapRect.top - screenRect.top + 8) + "px";
+
+    }
+
+}
 
 resizeGame();
 
@@ -1128,6 +1364,7 @@ function afficherZoneDebug(zone, couleur, nom) {
     rectangle.style.position = "absolute";
 
     rectangle.style.left = zone.left + "px";
+
     rectangle.style.top = zone.top + "px";
 
     rectangle.style.width =
@@ -1159,6 +1396,7 @@ function afficherZoneDebug(zone, couleur, nom) {
     rectangle.textContent = nom;
 
     map.appendChild(rectangle);
+
 }
 
 
@@ -1213,7 +1451,6 @@ function afficherCollisionsDebug() {
 
 }
 
-
 afficherCollisionsDebug();
 
 
@@ -1229,6 +1466,7 @@ if (DEBUG_COLLISIONS) {
     let dessinCollision = false;
 
     let debutX = 0;
+
     let debutY = 0;
 
     let rectangleTemporaire = null;
@@ -1249,14 +1487,18 @@ if (DEBUG_COLLISIONS) {
                 - map.clientTop
 
         };
+
     }
 
+
+    // DÉBUT DU DESSIN
 
     map.addEventListener("mousedown", function (event) {
 
         const position = getMapCoordinates(event);
 
         debutX = position.x;
+
         debutY = position.y;
 
         dessinCollision = true;
@@ -1281,8 +1523,11 @@ if (DEBUG_COLLISIONS) {
         rectangleTemporaire.style.pointerEvents = "none";
 
         map.appendChild(rectangleTemporaire);
+
     });
 
+
+    // REDIMENSIONNEMENT DU RECTANGLE
 
     map.addEventListener("mousemove", function (event) {
 
@@ -1291,7 +1536,6 @@ if (DEBUG_COLLISIONS) {
             return;
 
         }
-
 
         const position = getMapCoordinates(event);
 
@@ -1303,7 +1547,6 @@ if (DEBUG_COLLISIONS) {
 
         const height = Math.abs(position.y - debutY);
 
-
         rectangleTemporaire.style.left = left + "px";
 
         rectangleTemporaire.style.top = top + "px";
@@ -1311,8 +1554,11 @@ if (DEBUG_COLLISIONS) {
         rectangleTemporaire.style.width = width + "px";
 
         rectangleTemporaire.style.height = height + "px";
+
     });
 
+
+    // FIN DU DESSIN
 
     window.addEventListener("mouseup", function (event) {
 
@@ -1323,7 +1569,6 @@ if (DEBUG_COLLISIONS) {
         }
 
         dessinCollision = false;
-
 
         const position = getMapCoordinates(event);
 
@@ -1355,8 +1600,8 @@ COLLISION :
 },
         `);
 
-
         rectangleTemporaire = null;
+
     });
 
 }

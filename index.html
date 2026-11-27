@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Philipine - Mode Histoire</title>
 
@@ -18,11 +20,135 @@
 
         <section id="start-screen">
 
-            <h1>PHILIPINE</h1>
+            <h1>DIGITAL RESUME</h1>
 
-            <button id="start-button">
-                ▶ Mode Histoire
+            <p class="subtitle">
+                L'AVENTURE COMMENCE
+            </p>
+
+            <!-- EMPLACEMENT DE LA FICHE -->
+
+            <div id="start-profile-container">
+
+                <!-- FICHE DU PERSONNAGE -->
+
+                <article id="profile-card">
+
+                    <header class="profile-header">
+
+                        <span>CARTE DU JOUEUR</span>
+                        <span>★</span>
+
+                    </header>
+
+                    <div class="profile-content">
+
+                        <!-- PHOTO DE PROFIL -->
+
+                        <div class="profile-photo">
+
+                            <img
+                                src="images/profilepic.JPG"
+                                alt="Photo de profil de Philipine"
+                            >
+
+                        </div>
+
+                        <!-- INFORMATIONS -->
+
+                        <div class="profile-info">
+
+                            <div class="profile-stat">
+
+                                <span class="stat-label">
+                                    PRÉNOM
+                                </span>
+
+                                <span>Philipine</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span class="stat-label">
+                                    ÂGE
+                                </span>
+
+                                <span id="profile-age">
+                                    25 ans
+                                </span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span class="stat-label">
+                                    CLASSE
+                                </span>
+
+                                <span>Étudiante EPITECH</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span class="stat-label">
+                                    RÉGION
+                                </span>
+
+                                <span>Côte d'Azur</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span class="stat-label">
+                                    LANGUES
+                                </span>
+
+                                <span>
+                                    Français<br>
+                                    Anglais<br>
+                                    Espagnol
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- QUÊTE PRINCIPALE -->
+
+                    <div class="main-quest">
+
+                        <strong>★ QUÊTE PRINCIPALE</strong>
+
+                        <p>
+                            Décrocher une alternance
+                            en informatique.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- BOUTON MODE HISTOIRE -->
+
+            <button id="start-button" type="button">
+
+                <span class="menu-cursor">▶</span>
+
+                MODE HISTOIRE
+
             </button>
+
+            <p class="start-footer">
+                Explorez mon parcours,
+                une découverte à la fois.
+            </p>
 
         </section>
 
@@ -36,7 +162,12 @@
                 <!-- PERSONNAGE -->
 
                 <div id="player">
-                    <img src="images/player-down.png" alt="Philipine">
+
+                    <img
+                        src="images/player-down.png"
+                        alt="Philipine"
+                    >
+
                 </div>
 
 
@@ -69,12 +200,95 @@
                 <!-- BOÎTE DE DIALOGUE -->
 
                 <div id="dialogue-box">
+
                     <p id="dialogue-text"></p>
+
                 </div>
 
             </div>
 
+
+            <!-- BOUTON PROFIL -->
+
+            <button
+                id="profile-button"
+                type="button"
+                aria-haspopup="dialog"
+            >
+
+                <svg viewBox="0 0 32 32"
+                     aria-hidden="true">
+
+                    <rect
+                        x="2" y="5"
+                        width="28" height="22"
+                        fill="#9dc2dc"
+                        stroke="#304b66"
+                        stroke-width="2"
+                    />
+
+                    <rect
+                        x="5" y="9"
+                        width="10" height="14"
+                        fill="#eef4fa"
+                    />
+
+                    <rect
+                        x="8" y="11"
+                        width="4" height="5"
+                        fill="#304b66"
+                    />
+
+                    <path
+                        d="M6 22 V18 H14 V22 Z"
+                        fill="#304b66"
+                    />
+
+                    <path
+                        d="M18 11 H27 M18 16 H27 M18 21 H24"
+                        stroke="#304b66"
+                        stroke-width="2"
+                    />
+
+                </svg>
+
+                PROFIL
+
+            </button>
+
         </section>
+
+
+        <!-- FENÊTRE DE PROFIL PENDANT LE JEU -->
+
+        <dialog id="profile-modal"
+                aria-label="Fiche du personnage">
+
+            <div class="profile-window">
+
+                <button
+                    id="close-profile"
+                    type="button"
+                    aria-label="Fermer le profil"
+                >
+                    ✕
+                </button>
+
+                <!-- La fiche sera déplacée ici par JavaScript -->
+
+                <div id="game-profile-container"></div>
+
+                <button id="resume-button" type="button">
+
+                    <span class="menu-cursor">▶</span>
+
+                    REPRENDRE L'AVENTURE
+
+                </button>
+
+            </div>
+
+        </dialog>
 
     </main>
 

@@ -11,8 +11,16 @@
 body {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
+
     overflow: hidden;
-    font-family: monospace;
+
+    font-family: "Courier New", monospace;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
 #game {
@@ -31,32 +39,294 @@ body {
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 
-    background-color: #87ceeb;
+    padding: 30px 20px;
+
+    overflow-y: auto;
+
+    background: repeating-linear-gradient(
+        0deg,
+        #a4d5e8 0px,
+        #a4d5e8 3px,
+        #abdbea 3px,
+        #abdbea 6px
+    );
+
+    color: #26374c;
 }
 
 #start-screen h1 {
-    font-size: clamp(32px, 8vw, 70px);
-    margin-bottom: 50px;
-    letter-spacing: 8px;
+    margin-top: auto;
+
+    font-size: clamp(26px, 6vw, 65px);
+
+    font-weight: 900;
+    text-align: center;
+
+    letter-spacing: 3px;
+
+    color: #ffe36a;
+
+    -webkit-text-stroke: 1.5px #304f79;
+
+    text-shadow:
+        3px 3px 0 #304f79,
+        5px 5px 0 #304f79;
+}
+
+.subtitle {
+    margin-top: 15px;
+    margin-bottom: 30px;
+
+    font-size: clamp(11px, 2vw, 16px);
+
+    letter-spacing: 3px;
+
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* =====================
+   FICHE DU PERSONNAGE
+   ===================== */
+
+#start-profile-container,
+#game-profile-container {
+    width: 100%;
+    max-width: 580px;
+}
+
+#profile-card {
+    width: 100%;
+
+    padding: 7px;
+
+    background-color: #f8f8ed;
+
+    border: 4px solid #344d65;
+
+    box-shadow:
+        inset 0 0 0 3px #a3bfd1,
+        5px 5px 0 #7099b3;
+
+    color: #26374c;
+}
+
+
+/* EN-TÊTE DE LA FICHE */
+
+.profile-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px;
+
+    background-color: #527eac;
+
+    color: white;
+
+    font-size: clamp(12px, 2vw, 17px);
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    border-bottom: 3px solid #344d65;
+}
+
+.profile-header span:last-child {
+    color: #ffe36a;
+}
+
+
+/* CONTENU DE LA FICHE */
+
+.profile-content {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 12px;
+}
+
+
+/* =================
+   PHOTO DE PROFIL
+   ================= */
+
+.profile-photo {
+    width: 35%;
+
+    aspect-ratio: 3 / 4;
+
+    flex-shrink: 0;
+
+    border: 4px solid #52748a;
+
+    background-color: #a5c9d8;
+
+    box-shadow: 3px 3px 0 #a7b5be;
+
+    overflow: hidden;
+}
+
+.profile-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+/* ====================
+   INFORMATIONS PROFIL
+   ==================== */
+
+.profile-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.profile-stat {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 7px 0;
+
+    border-bottom: 2px dotted #a7b5be;
+
+    font-size: clamp(11px, 2vw, 15px);
+
+    line-height: 1.4;
+}
+
+.stat-label {
+    color: #375f88;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+/* =================
+   QUÊTE PRINCIPALE
+   ================= */
+
+.main-quest {
+    margin: 6px;
+
+    padding: 12px;
+
+    background-color: #fff1b7;
+
+    border: 2px solid #ad964b;
+
+    color: #594b25;
+
+    font-size: clamp(11px, 2vw, 15px);
+
+    line-height: 1.6;
+}
+
+.main-quest strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #80621f;
+}
+
+
+/* =====================
+   BOUTON MODE HISTOIRE
+   ===================== */
+
+#start-button,
+#resume-button {
+    padding: 15px 25px;
+
+    background-color: #fcfcf6;
+
+    border: 4px solid #354d66;
+
+    box-shadow:
+        inset 0 0 0 3px #bdceda,
+        4px 4px 0 #7099b3;
+
+    color: #304b66;
+
+    font-size: clamp(13px, 2.5vw, 20px);
+
+    font-weight: bold;
+
+    text-align: center;
+
+    transition: background-color 0.15s;
 }
 
 #start-button {
-    padding: 15px 30px;
-
-    font-size: 22px;
-    font-family: monospace;
-
-    background-color: white;
-    border: 4px solid black;
-
-    cursor: pointer;
+    margin-top: 30px;
 }
 
-#start-button:hover {
-    transform: scale(1.08);
+#start-button:hover,
+#resume-button:hover {
+    background-color: #fff1b7;
+}
+
+#start-button:active,
+#resume-button:active {
+    transform: translate(2px, 2px);
+
+    box-shadow:
+        inset 0 0 0 3px #bdceda,
+        2px 2px 0 #7099b3;
+}
+
+
+/* TRIANGLE CLIGNOTANT */
+
+.menu-cursor {
+    display: inline-block;
+
+    margin-right: 7px;
+
+    animation: cursorBlink 1s steps(2) infinite;
+}
+
+@keyframes cursorBlink {
+
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* TEXTE EN BAS DU MENU */
+
+.start-footer {
+    margin-top: 20px;
+    margin-bottom: auto;
+
+    font-size: clamp(11px, 2vw, 14px);
+
+    text-align: center;
+
+    line-height: 1.5;
 }
 
 
@@ -65,6 +335,8 @@ body {
    ============ */
 
 #game-screen {
+    position: relative;
+
     display: none;
 
     width: 100%;
@@ -90,7 +362,9 @@ body {
     height: 600px;
 
     background-image: url("images/fond.png");
+
     background-size: 900px 600px;
+
     background-repeat: no-repeat;
     background-position: center;
 
@@ -99,6 +373,7 @@ body {
     overflow: hidden;
 
     flex-shrink: 0;
+
     transform-origin: center center;
 }
 
@@ -117,6 +392,7 @@ body {
     top: 250px;
 
     display: flex;
+
     justify-content: center;
     align-items: center;
 
@@ -130,6 +406,7 @@ body {
     height: 100%;
 
     object-fit: contain;
+
     image-rendering: pixelated;
 
     user-select: none;
@@ -205,6 +482,7 @@ body {
     padding: 8px 14px;
 
     background-color: white;
+
     border: 3px solid black;
 
     font-family: monospace;
@@ -232,6 +510,7 @@ body {
     padding: 18px 22px;
 
     background-color: white;
+
     border: 5px solid black;
 
     font-family: monospace;
@@ -242,4 +521,271 @@ body {
 
 #dialogue-text {
     line-height: 1.5;
+}
+
+
+/* =====================
+   BOUTON PROFIL EN JEU
+   ===================== */
+
+#profile-button {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    min-height: 44px;
+
+    background-color: #f8f8ed;
+
+    color: #304b66;
+
+    border: 3px solid #344d65;
+
+    box-shadow:
+        inset 0 0 0 2px #a3bfd1,
+        3px 3px 0 #172b3b;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    z-index: 30;
+}
+
+#profile-button svg {
+    width: 28px;
+    height: 28px;
+}
+
+#profile-button:hover {
+    background-color: #fff1b7;
+}
+
+
+/* ===================
+   FENÊTRE DE PROFIL
+   =================== */
+
+#profile-modal {
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(94vw, 620px);
+
+    max-height: 94dvh;
+
+    padding: 12px;
+
+    overflow-y: auto;
+
+    background-color: #a4d5e8;
+
+    border: 4px solid #344d65;
+
+    color: #26374c;
+}
+
+#profile-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.profile-window {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 42px;
+}
+
+
+/* BOUTON DE FERMETURE */
+
+#close-profile {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: #f8f8ed;
+
+    border: 3px solid #344d65;
+
+    color: #304b66;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+#close-profile:hover {
+    background-color: #ffe36a;
+}
+
+#resume-button {
+    width: 100%;
+
+    font-size: clamp(12px, 2vw, 16px);
+
+    margin-bottom: 5px;
+}
+
+
+/* =====================
+   RESPONSIVE — TABLETTE
+   ===================== */
+
+@media screen and (max-width: 768px) {
+
+    #start-screen {
+        padding: 25px 15px;
+    }
+
+    .profile-content {
+        gap: 15px;
+    }
+
+    .profile-header {
+        padding: 10px;
+    }
+
+    #profile-button {
+        top: 10px;
+        left: 10px;
+    }
+}
+
+
+/* ======================
+   RESPONSIVE — SMARTPHONE
+   ====================== */
+
+@media screen and (max-width: 480px) {
+
+    #start-screen {
+        padding: 20px 12px;
+    }
+
+    #start-screen h1 {
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        margin-top: 12px;
+        margin-bottom: 20px;
+    }
+
+    .profile-content {
+        gap: 10px;
+
+        padding: 12px 5px;
+    }
+
+    .profile-photo {
+        width: 35%;
+
+        border-width: 3px;
+    }
+
+    .profile-stat {
+        font-size: 12px;
+
+        padding: 5px 0;
+    }
+
+    .profile-header {
+        font-size: 12px;
+
+        letter-spacing: 1px;
+    }
+
+    .main-quest {
+        padding: 9px;
+    }
+
+    #start-button {
+        margin-top: 20px;
+
+        width: 90%;
+    }
+
+    #profile-button {
+        padding: 6px 8px;
+
+        font-size: 12px;
+    }
+
+    #profile-button svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    #profile-modal {
+        width: 95vw;
+
+        padding: 8px;
+    }
+}
+
+
+/* ======================
+   PETITS ÉCRANS PAYSAGE
+   ====================== */
+
+@media screen and (max-height: 500px) {
+
+    #start-screen {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    #start-screen h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    #start-button {
+        margin-top: 15px;
+    }
+
+    .profile-content {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+
+/* ======================
+   ACCESSIBILITÉ
+   ====================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-cursor,
+    #quest-arrow svg {
+        animation: none;
+    }
 }
