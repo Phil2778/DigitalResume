@@ -5,10 +5,18 @@
 const startButton = document.getElementById("start-button");
 const startScreen = document.getElementById("start-screen");
 const gameScreen = document.getElementById("game-screen");
+const map = document.getElementById("map");
+
+let gameStarted = false;
 
 startButton.addEventListener("click", function () {
+
     startScreen.style.display = "none";
     gameScreen.style.display = "flex";
+
+    gameStarted = true;
+
+    resizeGame();
 });
 
 
@@ -18,6 +26,63 @@ startButton.addEventListener("click", function () {
 
 const player = document.getElementById("player");
 const playerImage = player.querySelector("img");
+
+let playerX = 410;
+let playerY = 250;
+
+const playerWidth = 55;
+const playerHeight = 95;
+
+const mapWidth = 900;
+const mapHeight = 600;
+
+const speed = 3;
+
+const keys = {};
+
+
+// =======
+// SPRITES
+// =======
+
+const sprites = {
+
+    down: [
+        "images/player-down.png",
+        "images/player-down-2.png",
+        "images/player-down-3.png"
+    ],
+
+    up: [
+        "images/player-up.png",
+        "images/player-up-2.png",
+        "images/player-up-3.png"
+    ],
+
+    left: [
+        "images/player-left.png",
+        "images/player-left-2.png",
+        "images/player-left-3.png"
+    ],
+
+    right: [
+        "images/player-right.png",
+        "images/player-right-2.png",
+        "images/player-right-3.png"
+    ]
+};
+
+
+// =========
+// ANIMATION
+// =========
+
+let currentFrame = 0;
+let lastAnimationTime = 0;
+
+let direction = "down";
+
+const animationSpeed = 150;
 
 
 // ============
@@ -35,155 +100,295 @@ const dialogueText =
 
 let dialogueOpen = false;
 
-// Page du dialogue du centre de loisirs
-let centreLoisirsPage = 0;
+let activeQuest = null;
+let dialoguePage = 0;
+
+let nearQuest = null;
 
 
-// =======
-// SPRITES
-// =======
+// =================
+// FLÈCHE DE GUIDAGE
+// =================
 
-const downSprites = [
-    "images/player-down.png",
-    "images/player-down-2.png",
-    "images/player-down-3.png"
-];
+const questArrow =
+    document.getElementById("quest-arrow");
 
-const upSprites = [
-    "images/player-up.png",
-    "images/player-up-2.png",
-    "images/player-up-3.png"
-];
+// Distance entre le personnage et le chevron
 
-const leftSprites = [
-    "images/player-left.png",
-    "images/player-left-2.png",
-    "images/player-left-3.png"
-];
-
-const rightSprites = [
-    "images/player-right.png",
-    "images/player-right-2.png",
-    "images/player-right-3.png"
-];
+const arrowDistance = 70;
 
 
-// =========
-// ANIMATION
-// =========
+// ==========================
+// ÉTABLISSEMENTS ET OBJECTIFS
+// ==========================
 
-let currentFrame = 0;
-let lastAnimationTime = 0;
+const quests = [
 
-const animationSpeed = 150;
+    // ======================
+    // 1. LYCÉE — 2019
+    // ======================
 
-
-// ========
-// POSITION
-// ========
-
-let playerX = 410;
-let playerY = 250;
-
-const speed = 3;
-
-const playerWidth = 55;
-const playerHeight = 95;
-
-const keys = {};
-
-
-// ===============
-// COLLISION LYCÉE
-// ===============
-
-const lyceeCollisions = [
     {
-        left: 306,
-        right: 556,
-        top: 18,
-        bottom: 171
-    }
-];
+        id: "lycee",
+
+        name: "Lycée",
+
+        visited: false,
+
+        collision: {
+            left: 306,
+            right: 556,
+            top: 18,
+            bottom: 171
+        },
+
+        interaction: {
+            left: 410,
+            right: 490,
+            top: 150,
+            bottom: 200
+        },
+
+        target: {
+            x: 440,
+            y: 180
+        },
+
+        dialogues: [
+
+            "<strong>LYCÉE — 2019</strong><br><br>" +
+            "Obtention du Baccalauréat général.<br>" +
+            "🌎 Échange linguistique à Boston."
+
+        ]
+    },
 
 
-// ===============
-// COLLISION CERGY
-// ===============
+    // ======================
+    // 2. CERGY — 2021–2024
+    // ======================
 
-const cergyCollisions = [
     {
-        left: 14,
-        right: 305,
-        top: 198,
-        bottom: 364
-    }
-];
+        id: "cergy",
+
+        name: "CY Cergy Paris Université",
+
+        visited: false,
+
+        collision: {
+            left: 14,
+            right: 305,
+            top: 198,
+            bottom: 364
+        },
+
+        interaction: {
+            left: 155,
+            right: 215,
+            top: 330,
+            bottom: 370
+        },
+
+        target: {
+            x: 185,
+            y: 340
+        },
+
+        dialogues: [
+
+            "<strong>CY CERGY PARIS UNIVERSITÉ — 2021–2024</strong><br><br>" +
+            "Licence Langues Étrangères Appliquées.<br>" +
+            "• 🇬🇧 Anglais   • 🇪🇸 Espagnol"
+
+        ]
+    },
 
 
-// ===========================
-// COLLISION CENTRE DE LOISIRS
-// ===========================
+    // ============================
+    // 3. CENTRE DE LOISIRS — 2021
+    // ============================
 
-const centreLoisirsCollisions = [
     {
-        left: 16,
-        right: 197,
-        top: 391,
-        bottom: 577
-    }
-];
+        id: "centre-loisirs",
+
+        name: "Centre de loisirs",
+
+        visited: false,
+
+        collision: {
+            left: 16,
+            right: 197,
+            top: 391,
+            bottom: 577
+        },
+
+        interaction: {
+            left: 98,
+            right: 200,
+            top: 490,
+            bottom: 560
+        },
+
+        target: {
+            x: 200,
+            y: 465
+        },
+
+        dialogues: [
+
+            "<strong>CENTRE DE LOISIRS — LE MESNIL-LE-ROI</strong><br><br>" +
+            "<strong>Animatrice</strong><br>" +
+            "Octobre 2021 → Avril 2023<br><br>" +
+            "• Encadrement des enfants<br>" +
+            "• Animation d'activités et de projets",
+
+            "<strong>ÉVOLUTION DU POSTE !!!</strong><br><br>" +
+            "<strong>Responsable d'équipe</strong><br>" +
+            "Août 2023 → Septembre 2025<br><br>" +
+            "• Gestion d'une équipe de 12 personnes<br>" +
+            "• Organisation et coordination de projets"
+
+        ]
+    },
 
 
-// ==============
-// COLLISION GOLF
-// ==============
+    // =========================
+    // 4. GOLF BLUEGREEN — 2023
+    // =========================
 
-const golfCollisions = [
     {
-        left: 560,
-        right: 893,
-        top: 27,
-        bottom: 215
+        id: "golf",
+
+        name: "Golf Bluegreen",
+
+        visited: false,
+
+        collision: {
+            left: 560,
+            right: 893,
+            top: 27,
+            bottom: 215
+        },
+
+        interaction: {
+            left: 650,
+            right: 850,
+            top: 210,
+            bottom: 260
+        },
+
+        target: {
+            x: 580,
+            y: 195
+        },
+
+        dialogues: [
+
+            "<strong>GOLF BLUEGREEN Villennes-sur-Seine — 2023</strong><br><br>" +
+            "<strong>Stage — Mai → Juillet 2023</strong><br><br>" +
+            "• Accueil et relation client<br>" +
+            "• Communication en français, anglais et espagnol<br>" +
+            "• Outils numériques et suivi des réservations"
+
+        ]
+    },
+
+
+    // ==============================
+    // 5. MONTPELLIER — 2024–2026
+    // ==============================
+
+    {
+        id: "montpellier",
+
+        name: "Université Montpellier 3",
+
+        visited: false,
+
+        collision: {
+            left: 716,
+            right: 879,
+            top: 407,
+            bottom: 556
+        },
+
+        interaction: {
+            left: 650,
+            right: 850,
+            top: 480,
+            bottom: 560
+        },
+
+        target: {
+            x: 690,
+            y: 470
+        },
+
+        dialogues: [
+
+            "<strong>UNIVERSITÉ MONTPELLIER 3 — 2024–2026</strong><br><br>" +
+            "<strong>Master à distance 💻</strong><br>" +
+            "Septembre 2024 → Juin 2026<br><br>" +
+            "Sociolinguistique et Gestion Éducative et Politique des Plurilinguismes"
+
+        ]
+    },
+
+
+    // ==========================
+    // 6. XPERTECH — 2025–2026
+    // ==========================
+
+    {
+        id: "xpertech",
+
+        name: "XperTech",
+
+        visited: false,
+
+        collision: {
+            left: 591,
+            right: 888,
+            top: 249,
+            bottom: 368
+        },
+
+        interaction: {
+            left: 600,
+            right: 765,
+            top: 345,
+            bottom: 365
+        },
+
+        target: {
+            x: 675,
+            y: 335
+        },
+
+        dialogues: [
+
+            "<strong>XPERTECH — 2025–2026</strong><br><br>" +
+            "<strong>Account Executive / Assistante technico-commerciale</strong><br>" +
+            "Octobre 2025 → Juillet 2026<br><br>" +
+            "• Démonstrations de solutions IT<br>" +
+            "• Réseaux, postes de travail et sécurité<br>" +
+            "• Analyse des besoins clients en cybersécurité<br>" +
+            "• Gestion d'un portefeuille B2B"
+
+        ]
     }
+
 ];
 
 
 // =====================
-// COLLISION MONTPELLIER
+// COLLISIONS DU DÉCOR
 // =====================
-
-const montpellierCollisions = [
-    {
-        left: 716,
-        right: 879,
-        top: 407,
-        bottom: 556
-    }
-];
-
-
-// ==================
-// COLLISION XPERTECH
-// ==================
-
-const xpertechCollisions = [
-    {
-        left: 591,
-        right: 888,
-        top: 249,
-        bottom: 368
-    }
-];
-
-
-// ===============================
-// COLLISIONS DU DÉCOR DE fond.png
-// ===============================
 
 const decorCollisions = [
 
     // Haut gauche
+
     {
         left: 0,
         right: 300,
@@ -192,6 +397,7 @@ const decorCollisions = [
     },
 
     // Haut droite
+
     {
         left: 600,
         right: 900,
@@ -200,6 +406,7 @@ const decorCollisions = [
     },
 
     // Bas gauche
+
     {
         left: 0,
         right: 300,
@@ -208,6 +415,7 @@ const decorCollisions = [
     },
 
     // Végétation bas centre-gauche
+
     {
         left: 260,
         right: 370,
@@ -216,6 +424,7 @@ const decorCollisions = [
     },
 
     // Végétation bas centre-droit
+
     {
         left: 520,
         right: 650,
@@ -224,113 +433,337 @@ const decorCollisions = [
     },
 
     // Bas droite
+
     {
         left: 650,
         right: 900,
         top: 560,
         bottom: 600
     }
+
 ];
 
 
-// ===================
-// ZONES D'INTERACTION
-// ===================
+// ============================
+// REGROUPEMENT DES COLLISIONS
+// ============================
 
-// Lycée
+const allCollisions = [
 
-const lyceeInteraction = {
-    left: 410,
-    right: 490,
-    top: 150,
-    bottom: 200
-};
+    ...quests.map(quest => quest.collision),
 
+    ...decorCollisions
 
-// Cergy
-
-const cergyInteraction = {
-    left: 155,
-    right: 215,
-    top: 330,
-    bottom: 370
-};
-
-
-// Centre de loisirs
-
-const centreLoisirsInteraction = {
-    left: 98,
-    right: 200,
-    top: 490,
-    bottom: 560
-};
-
-
-// Golf
-
-const golfInteraction = {
-    left: 650,
-    right: 850,
-    top: 210,
-    bottom: 260
-};
-
-
-// Montpellier
-
-const montpellierInteraction = {
-    left: 650,
-    right: 850,
-    top: 480,
-    bottom: 560
-};
-
-
-// XperTech
-
-const xpertechInteraction = {
-    left: 600,
-    right: 765,
-    top: 350,
-    bottom: 350
-};
-
-
-// =======================
-// VARIABLES D'INTERACTION
-// =======================
-
-let nearXpertech = false;
-let nearMontpellier = false;
-let nearLycee = false;
-let nearCergy = false;
-let nearCentreLoisirs = false;
-let nearGolf = false;
+];
 
 
 // =====================
 // FONCTION DE COLLISION
 // =====================
 
-// On utilise uniquement les pieds du personnage
-// pour rendre les collisions plus naturelles.
+// On utilise uniquement les pieds du personnage.
 
 function touchesCollision(nextX, nextY, collision) {
 
     const playerHitbox = {
+
         left: nextX + 12,
         right: nextX + 43,
         top: nextY + 72,
         bottom: nextY + 95
+
     };
 
     return (
+
         playerHitbox.left < collision.right &&
         playerHitbox.right > collision.left &&
         playerHitbox.top < collision.bottom &&
         playerHitbox.bottom > collision.top
+
     );
+}
+
+
+// Vérifie si le déplacement est autorisé.
+
+function canMove(nextX, nextY) {
+
+    return !allCollisions.some(function (collision) {
+
+        return touchesCollision(nextX, nextY, collision);
+
+    });
+}
+
+
+// ===========================
+// DÉTECTION DES INTERACTIONS
+// ===========================
+
+function touchesInteraction(zone) {
+
+    return (
+
+        playerX < zone.right &&
+        playerX + playerWidth > zone.left &&
+        playerY < zone.bottom &&
+        playerY + playerHeight > zone.top
+
+    );
+}
+
+
+function updateInteractions() {
+
+    const nearbyQuests = quests.filter(function (quest) {
+
+        return touchesInteraction(quest.interaction);
+
+    });
+
+    const currentQuest = getCurrentQuest();
+
+    // Priorité à l'objectif actuel s'il est accessible.
+
+    if (nearbyQuests.includes(currentQuest)) {
+
+        nearQuest = currentQuest;
+
+    } else {
+
+        nearQuest = nearbyQuests[0] || null;
+
+    }
+
+
+    if (nearQuest && !dialogueOpen) {
+
+        interactionMessage.style.display = "block";
+
+    } else {
+
+        interactionMessage.style.display = "none";
+
+    }
+}
+
+
+// =========================
+// OBJECTIF CHRONOLOGIQUE
+// =========================
+
+function getCurrentQuest() {
+
+    return quests.find(function (quest) {
+
+        return !quest.visited;
+
+    });
+
+}
+
+
+// ============================
+// GESTION DE LA FLÈCHE
+// ============================
+
+function updateQuestArrow() {
+
+    const currentQuest = getCurrentQuest();
+
+
+    // Masquer le chevron si :
+    // - le jeu n'a pas commencé ;
+    // - toutes les quêtes sont terminées ;
+    // - un dialogue est ouvert ;
+    // - le personnage est arrivé au bon établissement.
+
+    if (
+
+        !gameStarted ||
+        !currentQuest ||
+        dialogueOpen ||
+        touchesInteraction(currentQuest.interaction)
+
+    ) {
+
+        questArrow.style.display = "none";
+
+        return;
+    }
+
+
+    // Centre du personnage
+
+    const centerX = playerX + playerWidth / 2;
+    const centerY = playerY + playerHeight / 2;
+
+
+    // Distance jusqu'à l'objectif
+
+    const dx = currentQuest.target.x - centerX;
+    const dy = currentQuest.target.y - centerY;
+
+
+    // Calcul de l'angle en radians
+
+    const angle = Math.atan2(dy, dx);
+
+
+    // Position du chevron autour du personnage
+
+    const arrowX =
+        centerX + Math.cos(angle) * arrowDistance;
+
+    const arrowY =
+        centerY + Math.sin(angle) * arrowDistance;
+
+
+    // Position de l'élément HTML
+
+    questArrow.style.left = (arrowX - 16) + "px";
+    questArrow.style.top = (arrowY - 16) + "px";
+
+
+    // Conversion des radians en degrés
+
+    const rotation = angle * 180 / Math.PI - 90;
+
+
+    // Orientation du chevron
+
+    questArrow.style.transform =
+        `rotate(${rotation}deg)`;
+
+
+    // Affichage
+
+    questArrow.style.display = "block";
+}
+
+
+// ====================
+// OUVERTURE DU DIALOGUE
+// ====================
+
+function openDialogue(quest) {
+
+    activeQuest = quest;
+
+    dialoguePage = 0;
+
+    dialogueOpen = true;
+
+    dialogueBox.style.display = "block";
+
+    interactionMessage.style.display = "none";
+
+    questArrow.style.display = "none";
+
+    displayDialoguePage();
+}
+
+
+// ======================
+// AFFICHAGE DU DIALOGUE
+// ======================
+
+function displayDialoguePage() {
+
+    let content = activeQuest.dialogues[dialoguePage];
+
+
+    // S'il reste une autre page
+
+    if (dialoguePage < activeQuest.dialogues.length - 1) {
+
+        content += "<br><br><em>E — Suivant</em>";
+
+    } else {
+
+        content += "<br><br><em>E — Fermer</em>";
+
+    }
+
+
+    dialogueText.innerHTML = content;
+}
+
+
+// ======================
+// FERMETURE DU DIALOGUE
+// ======================
+
+function closeDialogue(validateQuest = false) {
+
+    // La quête est validée uniquement
+    // si le joueur a terminé le dialogue.
+
+    if (activeQuest && validateQuest) {
+
+        activeQuest.visited = true;
+
+        console.log(
+            "Établissement découvert :",
+            activeQuest.name
+        );
+
+    }
+
+
+    dialogueBox.style.display = "none";
+
+    dialogueOpen = false;
+
+    activeQuest = null;
+
+    dialoguePage = 0;
+
+    updateInteractions();
+
+    updateQuestArrow();
+}
+
+
+// =====================
+// FONCTION D'INTERACTION
+// =====================
+
+function interact() {
+
+    if (!gameStarted) {
+        return;
+    }
+
+
+    // Si un dialogue est déjà ouvert
+
+    if (dialogueOpen) {
+
+        if (dialoguePage < activeQuest.dialogues.length - 1) {
+
+            dialoguePage++;
+
+            displayDialoguePage();
+
+        } else {
+
+            closeDialogue(true);
+
+        }
+
+        return;
+    }
+
+
+    // Si le personnage est proche d'un établissement
+
+    if (nearQuest) {
+
+        openDialogue(nearQuest);
+
+    }
 }
 
 
@@ -338,601 +771,355 @@ function touchesCollision(nextX, nextY, collision) {
 // TOUCHES DU CLAVIER
 // ==================
 
+const movementKeys = [
+
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+
+    "z",
+    "q",
+    "s",
+    "d"
+
+];
+
+
 document.addEventListener("keydown", function (event) {
 
-    // Empêche les flèches de déplacer la page
-
-    if (
-        event.key === "ArrowUp" ||
-        event.key === "ArrowDown" ||
-        event.key === "ArrowLeft" ||
-        event.key === "ArrowRight"
-    ) {
-        event.preventDefault();
+    if (!gameStarted) {
+        return;
     }
 
 
-    // ========
-    // TOUCHE E
-    // ========
+    const key = event.key.length === 1
+        ? event.key.toLowerCase()
+        : event.key;
 
-    if (event.key.toLowerCase() === "e") {
 
-        if (event.repeat) {
-            return;
+    // Touche E
+
+    if (key === "e") {
+
+        if (!event.repeat) {
+
+            interact();
+
         }
 
+        return;
+    }
 
-        // ------------------------------
-        // SI UN DIALOGUE EST DÉJÀ OUVERT
-        // ------------------------------
+
+    // Touches de déplacement
+
+    if (movementKeys.includes(key)) {
+
+        event.preventDefault();
+
+
+        // Ferme le dialogue si le joueur se déplace.
+
         if (dialogueOpen) {
 
-            // Deuxième page centre de loisirs
+            const lastPage =
+                dialoguePage === activeQuest.dialogues.length - 1;
 
-            if (centreLoisirsPage === 1) {
+            closeDialogue(lastPage);
 
-                centreLoisirsPage = 2;
-
-                dialogueText.innerHTML =
-                    "<strong>ÉVOLUTION DU POSTE !!!</strong><br><br>" +
-                    "<strong>Responsable d'équipe</strong><br>" +
-                    "Août 2023 → Septembre 2025<br><br>" +
-                    "• Gestion d'une équipe de 12 personnes<br>" +
-                    "• Organisation et coordination de projets<br><br>" +
-                    "<em>E — Fermer</em>";
-
-                return;
-            }
-
-
-            // Ferme les autres dialogues
-
-            dialogueBox.style.display = "none";
-
-            dialogueOpen = false;
-
-            centreLoisirsPage = 0;
-
-            return;
         }
 
-
-        // ==============
-        // DIALOGUE LYCÉE
-        // ==============
-
-        if (nearLycee) {
-
-            dialogueText.innerHTML =
-                "<strong>LYCÉE — 2019</strong><br><br>" +
-                "Obtention du Baccalauréat général.<br>" +
-                "🌎 Échange linguistique à Boston.";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
-
-        // ==============
-        // DIALOGUE CERGY
-        // ==============
-
-        if (nearCergy) {
-
-            dialogueText.innerHTML =
-                "<strong>CY CERGY PARIS UNIVERSITÉ — 2021–2024</strong><br><br>" +
-                "Licence Langues Étrangères Appliquées.<br>" +
-                "• 🇬🇧 Anglais   • 🇪🇸 Espagnol";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
-
-        // ==========================
-        // DIALOGUE CENTRE DE LOISIRS
-        // ==========================
-
-        if (nearCentreLoisirs) {
-
-            centreLoisirsPage = 1;
-
-            dialogueText.innerHTML =
-                "<strong>CENTRE DE LOISIRS — LE MESNIL-LE-ROI</strong><br><br>" +
-                "<strong>Animatrice</strong><br>" +
-                "Octobre 2021 → Avril 2023<br><br>" +
-                "• Encadrement des enfants<br>" +
-                "• Animation d'activités et de projets<br><br>" +
-                "<em>E — Suivant</em>";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
-
-        // =============
-        // DIALOGUE GOLF
-        // =============
-
-        if (nearGolf) {
-
-            dialogueText.innerHTML =
-                "<strong>GOLF BLUEGREEN Villennes-sur-Seine — 2023</strong><br><br>" +
-                "<strong>Stage — Mai → Juillet 2023</strong><br><br>" +
-                "• Accueil et relation client<br>" +
-                "• Communication en français, anglais et espagnol<br>" +
-                "• Outils numériques et suivi des réservations";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
-
-        // ====================
-        // DIALOGUE MONTPELLIER
-        // ====================
-
-        if (nearMontpellier) {
-
-            dialogueText.innerHTML =
-                "<strong>UNIVERSITÉ MONTPELLIER 3 — 2024–2026</strong><br><br>" +
-                "<strong>Master à distance 💻</strong><br>" +
-                "Septembre 2024 → Juin 2026<br><br>" +
-                "Sociolinguistique et Gestion Éducative et Politique des Plurilinguismes";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
-
-        // =================
-        // DIALOGUE XPERTECH
-        // =================
-
-        if (nearXpertech) {
-
-            dialogueText.innerHTML =
-                "<strong>XPERTECH — 2025–2026</strong><br><br>" +
-                "<strong>Account Executive / Assistante technico-commerciale</strong><br>" +
-                "Octobre 2025 → Juillet 2026<br><br>" +
-                "• Démonstrations de solutions IT<br>" +
-                "• Réseaux, postes de travail et sécurité<br>" +
-                "• Analyse des besoins clients en cybersécurité<br>" +
-                "• Gestion d'un portefeuille B2B";
-
-            dialogueBox.style.display = "block";
-
-            interactionMessage.style.display = "none";
-
-            dialogueOpen = true;
-
-            return;
-        }
-
+        keys[key] = true;
     }
-
-
-    // =====================================
-    // FERMETURE DU DIALOGUE AVEC UNE FLÈCHE
-    // =====================================
-
-    if (
-        dialogueOpen &&
-        (
-            event.key === "ArrowUp" ||
-            event.key === "ArrowDown" ||
-            event.key === "ArrowLeft" ||
-            event.key === "ArrowRight"
-        )
-    ) {
-
-        dialogueBox.style.display = "none";
-
-        dialogueOpen = false;
-
-        centreLoisirsPage = 0;
-    }
-
-
-    // Enregistre la touche appuyée
-
-    keys[event.key] = true;
 
 });
 
 
-// ===============
+// =================
 // TOUCHE RELÂCHÉE
-// ===============
+// =================
 
 document.addEventListener("keyup", function (event) {
 
-    keys[event.key] = false;
+    const key = event.key.length === 1
+        ? event.key.toLowerCase()
+        : event.key;
+
+    keys[key] = false;
 
 });
 
 
-// =============
+// Évite qu'une touche reste bloquée
+// lorsque le joueur quitte la fenêtre.
+
+window.addEventListener("blur", function () {
+
+    Object.keys(keys).forEach(function (key) {
+
+        keys[key] = false;
+
+    });
+
+});
+
+
+// ========================
+// ANIMATION DU PERSONNAGE
+// ========================
+
+function animatePlayer(moving) {
+
+    if (!moving || dialogueOpen) {
+
+        currentFrame = 0;
+
+        playerImage.src = sprites[direction][0];
+
+        return;
+    }
+
+
+    const now = Date.now();
+
+
+    if (now - lastAnimationTime > animationSpeed) {
+
+        currentFrame++;
+
+        if (currentFrame >= 3) {
+
+            currentFrame = 0;
+
+        }
+
+        lastAnimationTime = now;
+    }
+
+
+    playerImage.src = sprites[direction][currentFrame];
+}
+
+
+// =========================
+// LIMITES DE LA CARTE
+// =========================
+
+function clamp(value, min, max) {
+
+    return Math.max(min, Math.min(value, max));
+
+}
+
+
+// =================
 // BOUCLE DU JEU
-// =============
+// =================
 
-function movePlayer() {
+let lastFrameTime = null;
 
-    let nextX = playerX;
-    let nextY = playerY;
+function movePlayer(timestamp) {
+
+    // Normalise la vitesse selon le taux de
+    // rafraîchissement de l'écran.
+
+    const frameScale = lastFrameTime === null
+        ? 1
+        : Math.min((timestamp - lastFrameTime) / 16.67, 2);
+
+    lastFrameTime = timestamp;
 
 
-    // ============
+    if (!gameStarted) {
+
+        requestAnimationFrame(movePlayer);
+
+        return;
+    }
+
+
+    let dx = 0;
+    let dy = 0;
+
+
+    // =============
     // DÉPLACEMENTS
-    // ============
+    // =============
 
     if (!dialogueOpen) {
 
-        if (keys["ArrowUp"]) {
-            nextY -= speed;
+        if (keys["ArrowUp"] || keys["z"]) {
+
+            dy -= speed;
+
+            direction = "up";
+
         }
 
-        if (keys["ArrowDown"]) {
-            nextY += speed;
+        if (keys["ArrowDown"] || keys["s"]) {
+
+            dy += speed;
+
+            direction = "down";
+
         }
 
-        if (keys["ArrowLeft"]) {
-            nextX -= speed;
+        if (keys["ArrowLeft"] || keys["q"]) {
+
+            dx -= speed;
+
+            direction = "left";
+
         }
 
-        if (keys["ArrowRight"]) {
-            nextX += speed;
+        if (keys["ArrowRight"] || keys["d"]) {
+
+            dx += speed;
+
+            direction = "right";
+
         }
 
     }
 
 
-    // ===============
-    // COLLISION LYCÉE
-    // ===============
+    // Empêche une accélération en diagonale.
 
-    let touchesLycee = false;
+    if (dx !== 0 && dy !== 0) {
 
-    for (const collision of lyceeCollisions) {
+        dx /= Math.sqrt(2);
 
-        if (touchesCollision(nextX, nextY, collision)) {
+        dy /= Math.sqrt(2);
 
-            touchesLycee = true;
-            break;
-        }
     }
 
-
-    // ================
-    // COLLISION CERGY
-    // ===================
-
-    let touchesCergy = false;
-
-    for (const collision of cergyCollisions) {
-
-        if (touchesCollision(nextX, nextY, collision)) {
-
-            touchesCergy = true;
-            break;
-        }
-    }
+    dx *= frameScale;
+    dy *= frameScale;
 
 
-    // ==========================
-    // COLLISION CENTRE DE LOISIRS
-    // =========================
+    // Ancienne position du personnage.
 
-    let touchesCentreLoisirs = false;
-
-    for (const collision of centreLoisirsCollisions) {
-
-        if (touchesCollision(nextX, nextY, collision)) {
-
-            touchesCentreLoisirs = true;
-            break;
-        }
-    }
+    const previousX = playerX;
+    const previousY = playerY;
 
 
-    // ==================
-    // COLLISION GOLF
-    // ==============
+    // =====================
+    // DÉPLACEMENT HORIZONTAL
+    // =====================
 
-    let touchesGolf = false;
+    const nextX = clamp(
 
-    for (const collision of golfCollisions) {
+        playerX + dx,
 
-        if (touchesCollision(nextX, nextY, collision)) {
+        0,
 
-            touchesGolf = true;
-            break;
-        }
-    }
+        mapWidth - playerWidth
 
-
-    // ====================
-    // COLLISION MONTPELLIER
-    // ====================
-
-    let touchesMontpellier = false;
-
-    for (const collision of montpellierCollisions) {
-
-        if (touchesCollision(nextX, nextY, collision)) {
-
-            touchesMontpellier = true;
-            break;
-        }
-    }
+    );
 
 
-    // ==================
-    // COLLISION XPERTECH
-    // ====================
-
-    let touchesXpertech = false;
-
-    for (const collision of xpertechCollisions) {
-
-        if (touchesCollision(nextX, nextY, collision)) {
-
-            touchesXpertech = true;
-            break;
-        }
-    }
-
-
-    // ================
-    // COLLISIONS DU DÉCOR
-    // =======================
-
-    let touchesDecor = false;
-
-    for (const collision of decorCollisions) {
-
-        if (touchesCollision(nextX, nextY, collision)) {
-
-            touchesDecor = true;
-            break;
-        }
-    }
-
-
-    // =======================
-    // AUTORISATION DU DÉPLACEMENT
-    // ===========================
-
-    if (
-        !touchesLycee &&
-        !touchesCergy &&
-        !touchesCentreLoisirs &&
-        !touchesGolf &&
-        !touchesMontpellier &&
-        !touchesXpertech &&
-        !touchesDecor
-    ) {
+    if (canMove(nextX, playerY)) {
 
         playerX = nextX;
-        playerY = nextY;
+
     }
 
 
-    // ===========
-    // LIMITES DE LA MAP
+    // ====================
+    // DÉPLACEMENT VERTICAL
+    // ====================
+
+    const nextY = clamp(
+
+        playerY + dy,
+
+        0,
+
+        mapHeight - playerHeight
+
+    );
+
+
+    if (canMove(playerX, nextY)) {
+
+        playerY = nextY;
+
+    }
+
+
+    // =======================
+    // POSITION DU PERSONNAGE
     // =======================
 
-    playerX = Math.max(
-        0,
-        Math.min(playerX, 845)
-    );
-
-    playerY = Math.max(
-        0,
-        Math.min(playerY, 505)
-    );
-
-
-    // Applique la position
-
     player.style.left = playerX + "px";
+
     player.style.top = playerY + "px";
 
 
-    // ============
-    // DÉTECTION LYCÉE
-    // =======================
+    // Vérifie si le personnage a réellement bougé.
 
-    nearLycee =
-        playerX < lyceeInteraction.right &&
-        playerX + playerWidth > lyceeInteraction.left &&
-        playerY < lyceeInteraction.bottom &&
-        playerY + playerHeight > lyceeInteraction.top;
+    const moving =
+
+        playerX !== previousX ||
+        playerY !== previousY;
 
 
-    // ===============
-    // DÉTECTION CERGY
-    // ===================
+    // =================
+    // MISES À JOUR
+    // =================
 
-    nearCergy =
-        playerX < cergyInteraction.right &&
-        playerX + playerWidth > cergyInteraction.left &&
-        playerY < cergyInteraction.bottom &&
-        playerY + playerHeight > cergyInteraction.top;
+    animatePlayer(moving);
 
+    updateInteractions();
 
-    // ===================
-    // DÉTECTION CENTRE DE LOISIRS
-    // ==========================
-
-    nearCentreLoisirs =
-        playerX < centreLoisirsInteraction.right &&
-        playerX + playerWidth > centreLoisirsInteraction.left &&
-        playerY < centreLoisirsInteraction.bottom &&
-        playerY + playerHeight > centreLoisirsInteraction.top;
+    updateQuestArrow();
 
 
-    // ==================
-    // DÉTECTION GOLF
-    // ===============
-
-    nearGolf =
-        playerX < golfInteraction.right &&
-        playerX + playerWidth > golfInteraction.left &&
-        playerY < golfInteraction.bottom &&
-        playerY + playerHeight > golfInteraction.top;
-
-
-    // ==========================
-    // DÉTECTION MONTPELLIER
-    // =====================
-
-    nearMontpellier =
-        playerX < montpellierInteraction.right &&
-        playerX + playerWidth > montpellierInteraction.left &&
-        playerY < montpellierInteraction.bottom &&
-        playerY + playerHeight > montpellierInteraction.top;
-
-
-    // ===============
-    // DÉTECTION XPERTECH
-    // ====================
-
-    nearXpertech =
-        playerX < xpertechInteraction.right &&
-        playerX + playerWidth > xpertechInteraction.left &&
-        playerY < xpertechInteraction.bottom &&
-        playerY + playerHeight > xpertechInteraction.top;
-
-
-    // ======================
-    // MESSAGE E — INTERAGIR
-    // ====================
-
-    if (
-        (
-            nearLycee ||
-            nearCergy ||
-            nearCentreLoisirs ||
-            nearGolf ||
-            nearMontpellier ||
-            nearXpertech
-        ) &&
-        !dialogueOpen
-    ) {
-
-        interactionMessage.style.display = "block";
-
-    } else {
-
-        interactionMessage.style.display = "none";
-    }
-
-
-    // ========================
-    // ANIMATION DE MARCHE
-    // =======================
-
-    if (
-        !dialogueOpen &&
-        (
-            keys["ArrowDown"] ||
-            keys["ArrowUp"] ||
-            keys["ArrowLeft"] ||
-            keys["ArrowRight"]
-        )
-    ) {
-
-        const now = Date.now();
-
-        if (now - lastAnimationTime > animationSpeed) {
-
-            currentFrame++;
-
-            if (currentFrame >= 3) {
-                currentFrame = 0;
-            }
-
-
-            // Bas
-
-            if (keys["ArrowDown"]) {
-                playerImage.src =
-                    downSprites[currentFrame];
-            }
-
-
-            // Haut
-
-            if (keys["ArrowUp"]) {
-                playerImage.src =
-                    upSprites[currentFrame];
-            }
-
-
-            // Gauche
-
-            if (keys["ArrowLeft"]) {
-                playerImage.src =
-                    leftSprites[currentFrame];
-            }
-
-
-            // Droite
-
-            if (keys["ArrowRight"]) {
-                playerImage.src =
-                    rightSprites[currentFrame];
-            }
-
-
-            lastAnimationTime = now;
-        }
-    }
-
+    // Image suivante
 
     requestAnimationFrame(movePlayer);
 }
 
 
+// ======================
+// RESPONSIVE AUTOMATIQUE
+// ======================
 
-// ========================
-// LANCEMENT DU JEU
-// ===================
+function resizeGame() {
 
-movePlayer();
+    const largeurDisponible =
+        window.innerWidth - 20;
 
-// =================
+    const hauteurDisponible =
+        window.innerHeight - 20;
+
+
+    const scaleX =
+        largeurDisponible / mapWidth;
+
+    const scaleY =
+        hauteurDisponible / mapHeight;
+
+
+    const scale = Math.min(scaleX, scaleY, 1);
+
+
+    map.style.transform = `scale(${scale})`;
+}
+
+
+resizeGame();
+
+window.addEventListener("resize", resizeGame);
+
+
+// =======================
 // MODE DEBUG COLLISIONS
-// ====================
+// =======================
 
 const DEBUG_COLLISIONS = false;
+
 
 function afficherZoneDebug(zone, couleur, nom) {
 
@@ -950,6 +1137,7 @@ function afficherZoneDebug(zone, couleur, nom) {
         (zone.bottom - zone.top) + "px";
 
     rectangle.style.backgroundColor = couleur;
+
     rectangle.style.border = "2px solid white";
 
     rectangle.style.zIndex = "50";
@@ -957,266 +1145,206 @@ function afficherZoneDebug(zone, couleur, nom) {
     rectangle.style.pointerEvents = "none";
 
     rectangle.style.fontSize = "11px";
-    rectangle.style.fontFamily = "monospace";
+
     rectangle.style.fontWeight = "bold";
+
     rectangle.style.color = "white";
 
     rectangle.style.display = "flex";
+
     rectangle.style.alignItems = "center";
+
     rectangle.style.justifyContent = "center";
 
     rectangle.textContent = nom;
 
-    document.getElementById("map").appendChild(rectangle);
+    map.appendChild(rectangle);
 }
 
 
 function afficherCollisionsDebug() {
 
     if (!DEBUG_COLLISIONS) {
+
         return;
+
     }
 
 
-    // LYCÉE
-    lyceeCollisions.forEach(function(zone) {
+    quests.forEach(function (quest) {
 
         afficherZoneDebug(
-            zone,
+
+            quest.collision,
+
             "rgba(255, 0, 0, 0.35)",
-            "LYCÉE"
+
+            quest.name
+
+        );
+
+
+        afficherZoneDebug(
+
+            quest.interaction,
+
+            "rgba(0, 255, 0, 0.35)",
+
+            "E — " + quest.name
+
         );
 
     });
 
 
-    // CERGY
-    cergyCollisions.forEach(function(zone) {
+    decorCollisions.forEach(function (zone) {
 
         afficherZoneDebug(
+
             zone,
-            "rgba(255, 0, 0, 0.35)",
-            "CERGY"
-        );
 
-    });
-
-
-    // CENTRE DE LOISIRS
-    centreLoisirsCollisions.forEach(function(zone) {
-
-        afficherZoneDebug(
-            zone,
-            "rgba(255, 0, 0, 0.35)",
-            "CENTRE"
-        );
-
-    });
-
-
-    // GOLF
-    golfCollisions.forEach(function(zone) {
-
-        afficherZoneDebug(
-            zone,
-            "rgba(255, 0, 0, 0.35)",
-            "GOLF"
-        );
-
-    });
-
-
-    // MONTPELLIER
-    montpellierCollisions.forEach(function(zone) {
-
-        afficherZoneDebug(
-            zone,
-            "rgba(255, 0, 0, 0.35)",
-            "MONTPELLIER"
-        );
-
-    });
-
-
-    // XPERTECH
-    xpertechCollisions.forEach(function(zone) {
-
-        afficherZoneDebug(
-            zone,
-            "rgba(255, 0, 0, 0.35)",
-            "XPERTECH"
-        );
-
-    });
-
-
-    // DÉCOR
-    decorCollisions.forEach(function(zone) {
-
-        afficherZoneDebug(
-            zone,
             "rgba(255, 0, 0, 0.20)",
+
             "DÉCOR"
+
         );
 
     });
 
-
-    // =======================
-    // INTERACTIONS EN VERT
-    // ========================
-
-    afficherZoneDebug(
-        lyceeInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E LYCÉE"
-    );
-
-    afficherZoneDebug(
-        cergyInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E CERGY"
-    );
-
-    afficherZoneDebug(
-        centreLoisirsInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E CENTRE"
-    );
-
-    afficherZoneDebug(
-        golfInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E GOLF"
-    );
-
-    afficherZoneDebug(
-        montpellierInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E MONTPELLIER"
-    );
-
-    afficherZoneDebug(
-        xpertechInteraction,
-        "rgba(0, 255, 0, 0.35)",
-        "E XPERTECH"
-    );
 }
 
 
 afficherCollisionsDebug();
 
-// ==================================
-// OUTIL POUR DESSINER LES COLLISIONS À LA SOURIS
-// =====================
 
-const map = document.getElementById("map");
+// ======================================
+// OUTIL POUR DESSINER LES COLLISIONS
+// ======================================
 
-let dessinCollision = false;
+// Cet outil fonctionne uniquement
+// lorsque DEBUG_COLLISIONS est activé.
 
-let debutX = 0;
-let debutY = 0;
+if (DEBUG_COLLISIONS) {
 
-let rectangleTemporaire = null;
+    let dessinCollision = false;
 
+    let debutX = 0;
+    let debutY = 0;
 
-// Quand on appuie avec la souris
-map.addEventListener("mousedown", function(event) {
-
-    // Coordonnées de la map
-    const mapRect = map.getBoundingClientRect();
-
-    debutX = event.clientX - mapRect.left;
-    debutY = event.clientY - mapRect.top;
-
-    dessinCollision = true;
+    let rectangleTemporaire = null;
 
 
-    // Création du rectangle visible
-    rectangleTemporaire = document.createElement("div");
+    function getMapCoordinates(event) {
 
-    rectangleTemporaire.style.position = "absolute";
+        const mapRect = map.getBoundingClientRect();
 
-    rectangleTemporaire.style.left = debutX + "px";
-    rectangleTemporaire.style.top = debutY + "px";
+        const scale = mapRect.width / map.offsetWidth;
 
-    rectangleTemporaire.style.backgroundColor =
-        "rgba(0, 100, 255, 0.35)";
+        return {
 
-    rectangleTemporaire.style.border =
-        "2px solid blue";
+            x: (event.clientX - mapRect.left) / scale
+                - map.clientLeft,
 
-    rectangleTemporaire.style.zIndex = "100";
+            y: (event.clientY - mapRect.top) / scale
+                - map.clientTop
 
-    rectangleTemporaire.style.pointerEvents = "none";
-
-    map.appendChild(rectangleTemporaire);
-});
-
-
-// Quand on déplace la souris
-map.addEventListener("mousemove", function(event) {
-
-    if (!dessinCollision) {
-        return;
+        };
     }
 
-    const mapRect = map.getBoundingClientRect();
 
-    const sourisX = event.clientX - mapRect.left;
-    const sourisY = event.clientY - mapRect.top;
+    map.addEventListener("mousedown", function (event) {
 
+        const position = getMapCoordinates(event);
 
-    const left = Math.min(debutX, sourisX);
-    const top = Math.min(debutY, sourisY);
+        debutX = position.x;
+        debutY = position.y;
 
-    const width = Math.abs(sourisX - debutX);
-    const height = Math.abs(sourisY - debutY);
+        dessinCollision = true;
 
+        rectangleTemporaire =
+            document.createElement("div");
 
-    rectangleTemporaire.style.left = left + "px";
-    rectangleTemporaire.style.top = top + "px";
+        rectangleTemporaire.style.position = "absolute";
 
-    rectangleTemporaire.style.width = width + "px";
-    rectangleTemporaire.style.height = height + "px";
-});
+        rectangleTemporaire.style.left = debutX + "px";
 
+        rectangleTemporaire.style.top = debutY + "px";
 
-// Quand on relâche la souris
-map.addEventListener("mouseup", function(event) {
+        rectangleTemporaire.style.backgroundColor =
+            "rgba(0, 100, 255, 0.35)";
 
-    if (!dessinCollision) {
-        return;
-    }
+        rectangleTemporaire.style.border =
+            "2px solid blue";
 
-    dessinCollision = false;
+        rectangleTemporaire.style.zIndex = "100";
 
+        rectangleTemporaire.style.pointerEvents = "none";
 
-    const mapRect = map.getBoundingClientRect();
-
-    const finX = event.clientX - mapRect.left;
-    const finY = event.clientY - mapRect.top;
+        map.appendChild(rectangleTemporaire);
+    });
 
 
-    const left = Math.round(
-        Math.min(debutX, finX)
-    );
+    map.addEventListener("mousemove", function (event) {
 
-    const right = Math.round(
-        Math.max(debutX, finX)
-    );
+        if (!dessinCollision) {
 
-    const top = Math.round(
-        Math.min(debutY, finY)
-    );
+            return;
 
-    const bottom = Math.round(
-        Math.max(debutY, finY)
-    );
+        }
 
 
-    // Affiche les coordonnées
-    console.log(`
+        const position = getMapCoordinates(event);
+
+        const left = Math.min(debutX, position.x);
+
+        const top = Math.min(debutY, position.y);
+
+        const width = Math.abs(position.x - debutX);
+
+        const height = Math.abs(position.y - debutY);
+
+
+        rectangleTemporaire.style.left = left + "px";
+
+        rectangleTemporaire.style.top = top + "px";
+
+        rectangleTemporaire.style.width = width + "px";
+
+        rectangleTemporaire.style.height = height + "px";
+    });
+
+
+    window.addEventListener("mouseup", function (event) {
+
+        if (!dessinCollision) {
+
+            return;
+
+        }
+
+        dessinCollision = false;
+
+
+        const position = getMapCoordinates(event);
+
+        const left = Math.round(
+            Math.min(debutX, position.x)
+        );
+
+        const right = Math.round(
+            Math.max(debutX, position.x)
+        );
+
+        const top = Math.round(
+            Math.min(debutY, position.y)
+        );
+
+        const bottom = Math.round(
+            Math.max(debutY, position.y)
+        );
+
+
+        console.log(`
 COLLISION :
 
 {
@@ -1225,34 +1353,17 @@ COLLISION :
     top: ${top},
     bottom: ${bottom}
 },
-    `);
-});
+        `);
 
-// ======================
-// RESPONSIVE AUTOMATIQUE
-// ========================
 
-function resizeGame() {
+        rectangleTemporaire = null;
+    });
 
-    const map = document.getElementById("map");
-
-    const largeurDisponible = window.innerWidth - 20;
-    const hauteurDisponible = window.innerHeight - 20;
-
-    const scaleX = largeurDisponible / 900;
-    const scaleY = hauteurDisponible / 600;
-
-    // On prend la plus petite valeur pour que
-    // toute la map reste visible
-    const scale = Math.min(scaleX, scaleY, 1);
-
-    map.style.transform = `scale(${scale})`;
 }
 
 
-// Au chargement
-resizeGame();
+// =================
+// LANCEMENT DU JEU
+// =================
 
-
-// À chaque changement de taille de fenêtre
-window.addEventListener("resize", resizeGame);
+requestAnimationFrame(movePlayer);
