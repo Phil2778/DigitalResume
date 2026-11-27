@@ -63,7 +63,6 @@ button {
 
     font-weight: 900;
     text-align: center;
-
     letter-spacing: 3px;
 
     color: #ffe36a;
@@ -114,9 +113,6 @@ button {
     color: #26374c;
 }
 
-
-/* EN-TÊTE DE LA FICHE */
-
 .profile-header {
     display: flex;
 
@@ -126,7 +122,6 @@ button {
     padding: 12px;
 
     background-color: #527eac;
-
     color: white;
 
     font-size: clamp(12px, 2vw, 17px);
@@ -138,16 +133,9 @@ button {
     border-bottom: 3px solid #344d65;
 }
 
-.profile-header span:last-child {
-    color: #ffe36a;
-}
-
-
-/* CONTENU DE LA FICHE */
 
 .profile-content {
     display: flex;
-
     align-items: center;
 
     gap: 20px;
@@ -183,7 +171,6 @@ button {
     height: 100%;
 
     object-fit: cover;
-
     object-position: center;
 }
 
@@ -194,13 +181,11 @@ button {
 
 .profile-info {
     flex: 1;
-
     min-width: 0;
 }
 
 .profile-stat {
     display: flex;
-
     flex-direction: column;
 
     gap: 4px;
@@ -218,7 +203,6 @@ button {
     color: #375f88;
 
     font-weight: bold;
-
     letter-spacing: 1px;
 }
 
@@ -273,7 +257,6 @@ button {
     font-size: clamp(13px, 2.5vw, 20px);
 
     font-weight: bold;
-
     text-align: center;
 
     transition: background-color 0.15s;
@@ -315,9 +298,6 @@ button {
     }
 }
 
-
-/* TEXTE EN BAS DU MENU */
-
 .start-footer {
     margin-top: 20px;
     margin-bottom: auto;
@@ -342,10 +322,26 @@ button {
     width: 100%;
     height: 100%;
 
-    justify-content: center;
-    align-items: center;
+    overflow: hidden;
 
     background-color: #222;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* =====================
+   FENÊTRE DE LA CAMÉRA
+   ===================== */
+
+#camera-viewport {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
 
     overflow: hidden;
 }
@@ -356,7 +352,10 @@ button {
    ================= */
 
 #map {
-    position: relative;
+    position: absolute;
+
+    top: 0;
+    left: 0;
 
     width: 900px;
     height: 600px;
@@ -366,15 +365,16 @@ button {
     background-size: 900px 600px;
 
     background-repeat: no-repeat;
-    background-position: center;
 
-    border: 6px solid black;
+    background-position: top left;
+
+    image-rendering: pixelated;
 
     overflow: hidden;
 
-    flex-shrink: 0;
+    transform-origin: top left;
 
-    transform-origin: center center;
+    will-change: transform;
 }
 
 
@@ -446,9 +446,6 @@ button {
     animation: arrowPulse 1.2s ease-in-out infinite;
 }
 
-
-/* ANIMATION DU CHEVRON */
-
 @keyframes arrowPulse {
 
     0% {
@@ -474,21 +471,28 @@ button {
 
     position: absolute;
 
-    bottom: 120px;
+    bottom: 45px;
     left: 50%;
 
     transform: translateX(-50%);
 
-    padding: 8px 14px;
+    padding: 10px 16px;
 
     background-color: white;
 
     border: 3px solid black;
 
-    font-family: monospace;
-    font-size: 16px;
+    box-shadow: 3px 3px 0 #222;
 
-    z-index: 10;
+    font-family: monospace;
+
+    font-size: clamp(13px, 2vw, 18px);
+
+    white-space: nowrap;
+
+    z-index: 20;
+
+    pointer-events: none;
 }
 
 
@@ -501,11 +505,20 @@ button {
 
     position: absolute;
 
-    left: 40px;
-    right: 40px;
+    left: 50%;
     bottom: 25px;
 
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+
+    max-width: 850px;
+
     min-height: 110px;
+
+    max-height: 55%;
+
+    overflow-y: auto;
 
     padding: 18px 22px;
 
@@ -513,10 +526,15 @@ button {
 
     border: 5px solid black;
 
-    font-family: monospace;
-    font-size: 18px;
+    box-shadow: 4px 4px 0 #222;
 
-    z-index: 20;
+    font-family: monospace;
+
+    font-size: clamp(14px, 2vw, 19px);
+
+    z-index: 25;
+
+    touch-action: pan-y;
 }
 
 #dialogue-text {
@@ -535,7 +553,6 @@ button {
     left: 15px;
 
     display: flex;
-
     align-items: center;
 
     gap: 8px;
@@ -555,10 +572,11 @@ button {
         3px 3px 0 #172b3b;
 
     font-size: 14px;
-
     font-weight: bold;
 
     z-index: 30;
+
+    touch-action: manipulation;
 }
 
 #profile-button svg {
@@ -605,18 +623,13 @@ button {
     position: relative;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
 
     gap: 20px;
 
     padding-top: 42px;
 }
-
-
-/* BOUTON DE FERMETURE */
 
 #close-profile {
     position: absolute;
@@ -634,7 +647,6 @@ button {
     color: #304b66;
 
     font-size: 20px;
-
     font-weight: bold;
 }
 
@@ -648,6 +660,208 @@ button {
     font-size: clamp(12px, 2vw, 16px);
 
     margin-bottom: 5px;
+}
+
+
+/* ===================
+   COMMANDES TACTILES
+   =================== */
+
+#touch-controls {
+    display: none;
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 140px;
+
+    padding: 12px 24px;
+
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 40;
+
+    pointer-events: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* ==================
+   BASE DU JOYSTICK
+   ================== */
+
+#joystick {
+    position: relative;
+
+    width: 112px;
+    height: 112px;
+
+    flex-shrink: 0;
+
+    background-color: rgba(52, 67, 77, 0.78);
+
+    border: 3px solid #8296a3;
+
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 0 4px #26333c,
+        3px 3px 0 #151c21;
+
+    pointer-events: auto;
+
+    touch-action: none;
+
+    cursor: grab;
+}
+
+#joystick:active {
+    cursor: grabbing;
+}
+
+
+/* =====================
+   DIRECTIONS JOYSTICK
+   ===================== */
+
+.joystick-direction {
+    position: absolute;
+
+    color: #c4d2dc;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    pointer-events: none;
+}
+
+.joystick-up {
+    top: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.joystick-down {
+    bottom: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.joystick-left {
+    left: 5px;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.joystick-right {
+    right: 5px;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+/* ======================
+   MOLETTE DU JOYSTICK
+   ====================== */
+
+#joystick-knob {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: #f8f8ed;
+
+    border: 3px solid #8296a3;
+
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 0 3px #d1dce3,
+        2px 3px 0 #172b3b;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+}
+
+
+/* =======================
+   BOUTON E — INTERACTION
+   ======================= */
+
+#touch-action {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 7px;
+
+    pointer-events: none;
+}
+
+#interact-button {
+    width: 68px;
+    height: 68px;
+
+    border-radius: 50%;
+
+    background-color: #f8f8ed;
+
+    border: 4px solid #8296a3;
+
+    box-shadow:
+        inset 0 0 0 3px #c6d5df,
+        3px 4px 0 #172b3b;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    color: #304b66;
+
+    pointer-events: auto;
+
+    touch-action: manipulation;
+}
+
+#interact-button:active {
+    transform: translate(2px, 2px);
+
+    background-color: #ffe36a;
+}
+
+#interact-button.available {
+    background-color: #ffe36a;
+
+    border-color: #ad964b;
+}
+
+#touch-action-label {
+    color: #f8f8ed;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        1px 1px 2px black,
+        -1px -1px 2px black;
 }
 
 
@@ -667,11 +881,6 @@ button {
 
     .profile-header {
         padding: 10px;
-    }
-
-    #profile-button {
-        top: 10px;
-        left: 10px;
     }
 }
 
@@ -729,21 +938,68 @@ button {
         width: 90%;
     }
 
+    #profile-modal {
+        width: 95vw;
+
+        padding: 8px;
+    }
+
     #profile-button {
+        top: 10px;
+        left: 10px;
+
+        gap: 5px;
+
         padding: 6px 8px;
 
         font-size: 12px;
     }
 
     #profile-button svg {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
     }
 
-    #profile-modal {
-        width: 95vw;
+    #dialogue-box {
+        padding: 12px;
 
-        padding: 8px;
+        width: calc(100% - 24px);
+
+        border-width: 4px;
+    }
+}
+
+
+/* ========================
+   APPAREILS TACTILES
+   ======================== */
+
+@media (any-pointer: coarse) {
+
+    #touch-controls {
+        display: flex;
+
+        bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    #interaction-message {
+        bottom: calc(
+            150px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+    #dialogue-box {
+        bottom: calc(
+            140px + env(safe-area-inset-bottom, 0px)
+        );
+    }
+
+    /* Cache le joystick pendant un dialogue,
+       mais conserve le bouton E. */
+
+    #game-screen.dialogue-open #joystick {
+        visibility: hidden;
+        pointer-events: none;
     }
 }
 
@@ -774,6 +1030,47 @@ button {
     .profile-content {
         padding-top: 10px;
         padding-bottom: 10px;
+    }
+}
+
+
+/* ==========================
+   APPAREILS TACTILES PAYSAGE
+   ========================== */
+
+@media (any-pointer: coarse) and (orientation: landscape) {
+
+    #touch-controls {
+        height: 120px;
+
+        padding: 8px 18px;
+    }
+
+    #joystick {
+        width: 96px;
+        height: 96px;
+    }
+
+    #joystick-knob {
+        width: 38px;
+        height: 38px;
+    }
+
+    #interact-button {
+        width: 58px;
+        height: 58px;
+    }
+
+    #dialogue-box {
+        bottom: 12px;
+
+        width: calc(100% - 220px);
+
+        max-height: 75%;
+    }
+
+    #interaction-message {
+        bottom: 30px;
     }
 }
 

@@ -7,6 +7,9 @@ const startScreen = document.getElementById("start-screen");
 const gameScreen = document.getElementById("game-screen");
 const map = document.getElementById("map");
 
+const cameraViewport =
+    document.getElementById("camera-viewport");
+
 let gameStarted = false;
 
 startButton.addEventListener("click", function () {
@@ -25,15 +28,20 @@ startButton.addEventListener("click", function () {
 // FICHE DU PERSONNAGE
 // ====================
 
-const profileCard = document.getElementById("profile-card");
+const profileCard =
+    document.getElementById("profile-card");
 
-const profileButton = document.getElementById("profile-button");
+const profileButton =
+    document.getElementById("profile-button");
 
-const profileModal = document.getElementById("profile-modal");
+const profileModal =
+    document.getElementById("profile-modal");
 
-const closeProfileButton = document.getElementById("close-profile");
+const closeProfileButton =
+    document.getElementById("close-profile");
 
-const resumeButton = document.getElementById("resume-button");
+const resumeButton =
+    document.getElementById("resume-button");
 
 const gameProfileContainer =
     document.getElementById("game-profile-container");
@@ -104,8 +112,7 @@ function openProfile() {
 
     interactionMessage.style.display = "none";
 
-    // Déplace la fiche de l'accueil
-    // vers la fenêtre de profil.
+    updateTouchButton();
 
     gameProfileContainer.appendChild(profileCard);
 
@@ -132,10 +139,6 @@ function closeProfile() {
 
 }
 
-
-// Lorsque la fenêtre est fermée,
-// le personnage peut de nouveau bouger.
-
 profileModal.addEventListener("close", function () {
 
     profileOpen = false;
@@ -151,9 +154,6 @@ profileModal.addEventListener("close", function () {
     profileButton.focus();
 
 });
-
-
-// BOUTONS DU PROFIL
 
 profileButton.addEventListener("click", openProfile);
 
@@ -184,8 +184,9 @@ const speed = 3;
 const keys = {};
 
 
-// Permet de réinitialiser les touches
-// lorsque le jeu est mis en pause.
+// =========================
+// RÉINITIALISATION COMMANDES
+// =========================
 
 function clearKeys() {
 
@@ -194,6 +195,135 @@ function clearKeys() {
         keys[key] = false;
 
     });
+
+    resetJoystick();
+
+}
+
+
+// ==================
+// CAMÉRA DYNAMIQUE
+// ==================
+
+// Position actuelle de la caméra.
+
+let cameraX = 0;
+let cameraY = 0;
+
+
+// Facteur de zoom actuel.
+
+let cameraScale = 1;
+
+
+// Zoom supplémentaire pour permettre
+// l'exploration sur les grands écrans.
+
+const cameraZoom = 1.15;
+
+
+// ========================
+// MISE À JOUR DE LA CAMÉRA
+// ========================
+
+function updateCamera() {
+
+    if (!gameStarted) {
+
+        return;
+
+    }
+
+
+    // Dimensions visibles de l'écran.
+
+    const viewportWidth =
+        cameraViewport.clientWidth;
+
+    const viewportHeight =
+        cameraViewport.clientHeight;
+
+
+    // Dimensions de la carte après zoom.
+
+    const scaledMapWidth =
+        mapWidth * cameraScale;
+
+    const scaledMapHeight =
+        mapHeight * cameraScale;
+
+
+    // Centre du personnage.
+
+    const playerCenterX =
+        (playerX + playerWidth / 2) * cameraScale;
+
+    const playerCenterY =
+        (playerY + playerHeight / 2) * cameraScale;
+
+
+    // La caméra essaie de garder
+    // le personnage au centre de l'écran.
+
+    cameraX =
+        playerCenterX - viewportWidth / 2;
+
+    cameraY =
+        playerCenterY - viewportHeight / 2;
+
+
+    // Limites maximales de la caméra.
+
+    const maxCameraX = Math.max(
+
+        0,
+
+        scaledMapWidth - viewportWidth
+
+    );
+
+    const maxCameraY = Math.max(
+
+        0,
+
+        scaledMapHeight - viewportHeight
+
+    );
+
+
+    // Empêche la caméra de dépasser
+    // les extrémités de la carte.
+
+    cameraX = clamp(
+
+        cameraX,
+
+        0,
+
+        maxCameraX
+
+    );
+
+    cameraY = clamp(
+
+        cameraY,
+
+        0,
+
+        maxCameraY
+
+    );
+
+
+    // Déplacement du décor.
+
+    map.style.transform =
+
+        `translate3d(
+            ${-cameraX}px,
+            ${-cameraY}px,
+            0
+        ) scale(${cameraScale})`;
 
 }
 
@@ -274,6 +404,321 @@ const questArrow =
     document.getElementById("quest-arrow");
 
 const arrowDistance = 70;
+
+
+// ===================
+// COMMANDES TACTILES
+// ===================
+
+const joystick =
+    document.getElementById("joystick");
+
+const joystickKnob =
+    document.getElementById("joystick-knob");
+
+const interactButton =
+    document.getElementById("interact-button");
+
+const touchActionLabel =
+    document.getElementById("touch-action-label");
+
+let joystickX = 0;
+let joystickY = 0;
+
+let joystickPointerId = null;
+
+const joystickDeadZone = 0.15;
+
+
+// ========================
+// DÉPLACEMENT DU JOYSTICK
+// ========================
+
+function updateJoystick(event) {
+
+    const joystickRect =
+        joystick.getBoundingClientRect();
+
+
+    // Centre du joystick.
+
+    const centerX =
+        joystickRect.left + joystickRect.width / 2;
+
+    const centerY =
+        joystickRect.top + joystickRect.height / 2;
+
+
+    // Position du doigt par rapport au centre.
+
+    let deltaX = event.clientX - centerX;
+
+    let deltaY = event.clientY - centerY;
+
+
+    const distance = Math.hypot(deltaX, deltaY);
+
+
+    // Distance maximale autorisée.
+
+    const maxDistance = Math.max(
+
+        1,
+
+        joystick.clientWidth / 2 -
+        joystickKnob.offsetWidth / 2 - 4
+
+    );
+
+
+    // Empêche la molette de sortir du joystick.
+
+    if (distance > maxDistance) {
+
+        deltaX =
+            deltaX / distance * maxDistance;
+
+        deltaY =
+            deltaY / distance * maxDistance;
+
+    }
+
+
+    // Conversion entre -1 et 1.
+
+    joystickX = deltaX / maxDistance;
+
+    joystickY = deltaY / maxDistance;
+
+
+    // Zone morte.
+
+    if (
+
+        Math.hypot(joystickX, joystickY)
+        < joystickDeadZone
+
+    ) {
+
+        joystickX = 0;
+
+        joystickY = 0;
+
+        deltaX = 0;
+
+        deltaY = 0;
+
+    }
+
+
+    // Déplacement visuel de la molette.
+
+    joystickKnob.style.transform =
+
+        `translate(-50%, -50%)
+         translate(${deltaX}px, ${deltaY}px)`;
+
+}
+
+
+// ==============================
+// RETOUR DU JOYSTICK AU CENTRE
+// ==============================
+
+function resetJoystick() {
+
+    const previousPointerId = joystickPointerId;
+
+    joystickPointerId = null;
+
+    joystickX = 0;
+
+    joystickY = 0;
+
+    joystickKnob.style.transform =
+        "translate(-50%, -50%)";
+
+
+    if (
+
+        previousPointerId !== null &&
+
+        joystick.hasPointerCapture(previousPointerId)
+
+    ) {
+
+        joystick.releasePointerCapture(previousPointerId);
+
+    }
+
+}
+
+
+// =====================
+// APPUI SUR LE JOYSTICK
+// =====================
+
+joystick.addEventListener("pointerdown", function (event) {
+
+    if (
+
+        !gameStarted ||
+
+        profileOpen ||
+
+        dialogueOpen ||
+
+        joystickPointerId !== null
+
+    ) {
+
+        return;
+
+    }
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+
+        return;
+
+    }
+
+    event.preventDefault();
+
+    joystickPointerId = event.pointerId;
+
+    joystick.setPointerCapture(event.pointerId);
+
+    updateJoystick(event);
+
+});
+
+
+// ==========================
+// GLISSEMENT SUR LE JOYSTICK
+// ==========================
+
+joystick.addEventListener("pointermove", function (event) {
+
+    if (
+
+        joystickPointerId !== event.pointerId ||
+
+        profileOpen ||
+
+        dialogueOpen
+
+    ) {
+
+        return;
+
+    }
+
+    event.preventDefault();
+
+    updateJoystick(event);
+
+});
+
+
+// ======================
+// RELÂCHEMENT DU JOYSTICK
+// ======================
+
+function stopJoystick(event) {
+
+    if (joystickPointerId === event.pointerId) {
+
+        resetJoystick();
+
+    }
+
+}
+
+joystick.addEventListener(
+    "pointerup",
+    stopJoystick
+);
+
+joystick.addEventListener(
+    "pointercancel",
+    stopJoystick
+);
+
+joystick.addEventListener(
+    "lostpointercapture",
+    stopJoystick
+);
+
+
+// ===========================
+// BOUTON TACTILE D'INTERACTION
+// ===========================
+
+interactButton.addEventListener("click", function () {
+
+    interact();
+
+});
+
+
+// ============================
+// AFFICHAGE DU BOUTON TACTILE
+// ============================
+
+function updateTouchButton() {
+
+    const interactionAvailable =
+
+        gameStarted &&
+
+        !profileOpen &&
+
+        (dialogueOpen || nearQuest !== null);
+
+
+    interactButton.classList.toggle(
+
+        "available",
+
+        interactionAvailable
+
+    );
+
+
+    if (dialogueOpen && activeQuest) {
+
+        if (dialoguePage < activeQuest.dialogues.length - 1) {
+
+            touchActionLabel.textContent = "SUIVANT";
+
+            interactButton.setAttribute(
+                "aria-label",
+                "Page suivante"
+            );
+
+        } else {
+
+            touchActionLabel.textContent = "FERMER";
+
+            interactButton.setAttribute(
+                "aria-label",
+                "Fermer le dialogue"
+            );
+
+        }
+
+    } else {
+
+        touchActionLabel.textContent = "INTERAGIR";
+
+        interactButton.setAttribute(
+            "aria-label",
+            "Interagir"
+        );
+
+    }
+
+}
 
 
 // ==========================
@@ -626,8 +1071,6 @@ const allCollisions = [
 // FONCTION DE COLLISION
 // =====================
 
-// On utilise uniquement les pieds du personnage.
-
 function touchesCollision(nextX, nextY, collision) {
 
     const playerHitbox = {
@@ -650,8 +1093,6 @@ function touchesCollision(nextX, nextY, collision) {
 
 }
 
-
-// Vérifie si le déplacement est autorisé.
 
 function canMove(nextX, nextY) {
 
@@ -692,6 +1133,7 @@ function updateInteractions() {
 
     const currentQuest = getCurrentQuest();
 
+
     // Priorité à l'objectif actuel.
 
     if (nearbyQuests.includes(currentQuest)) {
@@ -714,6 +1156,8 @@ function updateInteractions() {
         interactionMessage.style.display = "none";
 
     }
+
+    updateTouchButton();
 
 }
 
@@ -741,13 +1185,6 @@ function updateQuestArrow() {
 
     const currentQuest = getCurrentQuest();
 
-    // Masquer le chevron si :
-    // - le jeu n'a pas commencé ;
-    // - toutes les quêtes sont terminées ;
-    // - un dialogue est ouvert ;
-    // - le profil est ouvert ;
-    // - le personnage est arrivé à destination.
-
     if (
 
         !gameStarted ||
@@ -765,26 +1202,26 @@ function updateQuestArrow() {
     }
 
 
-    // Centre du personnage
+    // Centre du personnage.
 
     const centerX = playerX + playerWidth / 2;
 
     const centerY = playerY + playerHeight / 2;
 
 
-    // Distance jusqu'à l'objectif
+    // Distance jusqu'à l'objectif.
 
     const dx = currentQuest.target.x - centerX;
 
     const dy = currentQuest.target.y - centerY;
 
 
-    // Calcul de l'angle en radians
+    // Calcul de l'angle.
 
     const angle = Math.atan2(dy, dx);
 
 
-    // Position du chevron autour du personnage
+    // Position du chevron.
 
     const arrowX =
         centerX + Math.cos(angle) * arrowDistance;
@@ -792,26 +1229,17 @@ function updateQuestArrow() {
     const arrowY =
         centerY + Math.sin(angle) * arrowDistance;
 
-
-    // Position de l'élément HTML
-
     questArrow.style.left = (arrowX - 16) + "px";
 
     questArrow.style.top = (arrowY - 16) + "px";
 
 
-    // Conversion des radians en degrés
+    // Orientation du chevron.
 
     const rotation = angle * 180 / Math.PI - 90;
 
-
-    // Orientation du chevron
-
     questArrow.style.transform =
         `rotate(${rotation}deg)`;
-
-
-    // Affichage
 
     questArrow.style.display = "block";
 
@@ -829,6 +1257,19 @@ function openDialogue(quest) {
     dialoguePage = 0;
 
     dialogueOpen = true;
+
+
+    // Arrête le personnage.
+
+    clearKeys();
+
+    animatePlayer(false);
+
+
+    // Permet de masquer le joystick en CSS.
+
+    gameScreen.classList.add("dialogue-open");
+
 
     dialogueBox.style.display = "block";
 
@@ -850,8 +1291,6 @@ function displayDialoguePage() {
     let content = activeQuest.dialogues[dialoguePage];
 
 
-    // S'il reste une autre page
-
     if (dialoguePage < activeQuest.dialogues.length - 1) {
 
         content += "<br><br><em>E — Suivant</em>";
@@ -864,6 +1303,10 @@ function displayDialoguePage() {
 
     dialogueText.innerHTML = content;
 
+    dialogueBox.scrollTop = 0;
+
+    updateTouchButton();
+
 }
 
 
@@ -873,19 +1316,20 @@ function displayDialoguePage() {
 
 function closeDialogue(validateQuest = false) {
 
-    // La quête est validée uniquement
-    // si le joueur a terminé le dialogue.
-
     if (activeQuest && validateQuest) {
 
         activeQuest.visited = true;
 
         console.log(
+
             "Établissement découvert :",
+
             activeQuest.name
+
         );
 
     }
+
 
     dialogueBox.style.display = "none";
 
@@ -894,6 +1338,11 @@ function closeDialogue(validateQuest = false) {
     activeQuest = null;
 
     dialoguePage = 0;
+
+
+    // Réaffiche le joystick.
+
+    gameScreen.classList.remove("dialogue-open");
 
     updateInteractions();
 
@@ -915,8 +1364,6 @@ function interact() {
     }
 
 
-    // Si un dialogue est déjà ouvert
-
     if (dialogueOpen) {
 
         if (dialoguePage < activeQuest.dialogues.length - 1) {
@@ -935,8 +1382,6 @@ function interact() {
 
     }
 
-
-    // Si le personnage est proche d'un établissement
 
     if (nearQuest) {
 
@@ -979,9 +1424,7 @@ document.addEventListener("keydown", function (event) {
         : event.key;
 
 
-    // ======================
     // TOUCHE C — PROFIL
-    // ======================
 
     if (key === "c") {
 
@@ -1006,9 +1449,6 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // Bloquer les commandes du jeu
-    // lorsque la fiche est ouverte.
-
     if (profileOpen) {
 
         return;
@@ -1016,9 +1456,7 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // ======================
     // TOUCHE E — INTERACTION
-    // ======================
 
     if (key === "e") {
 
@@ -1038,9 +1476,6 @@ document.addEventListener("keydown", function (event) {
     if (movementKeys.includes(key)) {
 
         event.preventDefault();
-
-
-        // Ferme le dialogue si le joueur se déplace.
 
         if (dialogueOpen) {
 
@@ -1073,10 +1508,20 @@ document.addEventListener("keyup", function (event) {
 });
 
 
-// Évite qu'une touche reste bloquée
-// lorsque le joueur quitte la fenêtre.
+// Réinitialisation des commandes
+// lorsque la fenêtre perd le focus.
 
 window.addEventListener("blur", clearKeys);
+
+document.addEventListener("visibilitychange", function () {
+
+    if (document.hidden) {
+
+        clearKeys();
+
+    }
+
+});
 
 
 // ========================
@@ -1145,8 +1590,7 @@ function movePlayer(timestamp) {
     lastFrameTime = timestamp;
 
 
-    // Met le jeu en pause pendant
-    // l'affichage du profil.
+    // Pause du jeu.
 
     if (!gameStarted || profileOpen) {
 
@@ -1161,9 +1605,9 @@ function movePlayer(timestamp) {
     let dy = 0;
 
 
-    // =============
-    // DÉPLACEMENTS
-    // =============
+    // =====================
+    // DÉPLACEMENTS CLAVIER
+    // =====================
 
     if (!dialogueOpen) {
 
@@ -1199,16 +1643,60 @@ function movePlayer(timestamp) {
 
         }
 
+
+        // ======================
+        // DÉPLACEMENTS JOYSTICK
+        // ======================
+
+        if (joystickX !== 0 || joystickY !== 0) {
+
+            dx = joystickX * speed;
+
+            dy = joystickY * speed;
+
+
+            if (Math.abs(joystickX) > Math.abs(joystickY)) {
+
+                if (joystickX > 0) {
+
+                    direction = "right";
+
+                } else {
+
+                    direction = "left";
+
+                }
+
+            } else {
+
+                if (joystickY > 0) {
+
+                    direction = "down";
+
+                } else {
+
+                    direction = "up";
+
+                }
+
+            }
+
+        }
+
     }
 
 
-    // Empêche une accélération en diagonale.
+    // ==========================
+    // NORMALISATION DE LA VITESSE
+    // ==========================
 
-    if (dx !== 0 && dy !== 0) {
+    const movementLength = Math.hypot(dx, dy);
 
-        dx /= Math.sqrt(2);
+    if (movementLength > speed) {
 
-        dy /= Math.sqrt(2);
+        dx = dx / movementLength * speed;
+
+        dy = dy / movementLength * speed;
 
     }
 
@@ -1217,7 +1705,7 @@ function movePlayer(timestamp) {
     dy *= frameScale;
 
 
-    // Ancienne position du personnage.
+    // Ancienne position.
 
     const previousX = playerX;
 
@@ -1237,7 +1725,6 @@ function movePlayer(timestamp) {
         mapWidth - playerWidth
 
     );
-
 
     if (canMove(nextX, playerY)) {
 
@@ -1260,7 +1747,6 @@ function movePlayer(timestamp) {
 
     );
 
-
     if (canMove(playerX, nextY)) {
 
         playerY = nextY;
@@ -1276,8 +1762,6 @@ function movePlayer(timestamp) {
 
     player.style.top = playerY + "px";
 
-
-    // Vérifie si le personnage a réellement bougé.
 
     const moving =
 
@@ -1296,7 +1780,14 @@ function movePlayer(timestamp) {
     updateQuestArrow();
 
 
-    // Image suivante
+    // ====================
+    // SUIVI DE LA CAMÉRA
+    // ====================
+
+    updateCamera();
+
+
+    // Image suivante.
 
     requestAnimationFrame(movePlayer);
 
@@ -1309,45 +1800,69 @@ function movePlayer(timestamp) {
 
 function resizeGame() {
 
-    const largeurDisponible =
-        Math.max(1, gameScreen.clientWidth - 20);
+    if (!gameStarted) {
 
-    const hauteurDisponible =
-        Math.max(1, gameScreen.clientHeight - 20);
-
-    const scaleX =
-        largeurDisponible / mapWidth;
-
-    const scaleY =
-        hauteurDisponible / mapHeight;
-
-    const scale = Math.min(scaleX, scaleY, 1);
-
-    map.style.transform = `scale(${scale})`;
-
-
-    // Position du bouton Profil par rapport
-    // au coin supérieur gauche de la carte.
-
-    if (gameStarted) {
-
-        const mapRect = map.getBoundingClientRect();
-
-        const screenRect = gameScreen.getBoundingClientRect();
-
-        profileButton.style.left =
-            (mapRect.left - screenRect.left + 8) + "px";
-
-        profileButton.style.top =
-            (mapRect.top - screenRect.top + 8) + "px";
+        return;
 
     }
 
+
+    // Dimensions visibles de l'écran.
+
+    const viewportWidth =
+        cameraViewport.clientWidth;
+
+    const viewportHeight =
+        cameraViewport.clientHeight;
+
+
+    if (viewportWidth === 0 || viewportHeight === 0) {
+
+        return;
+
+    }
+
+
+    // Zoom nécessaire pour remplir tout l'écran.
+
+    const scaleX =
+        viewportWidth / mapWidth;
+
+    const scaleY =
+        viewportHeight / mapHeight;
+
+
+    // Utilise le plus grand facteur
+    // pour éviter les bandes noires.
+
+    cameraScale = Math.max(
+
+        1,
+
+        Math.max(scaleX, scaleY) * cameraZoom
+
+    );
+
+
+    // Réinitialise le joystick.
+
+    resetJoystick();
+
+
+    // Recalcule immédiatement la caméra.
+
+    updateCamera();
+
 }
 
-resizeGame();
 
 window.addEventListener("resize", resizeGame);
+
+
+const touchMediaQuery =
+    window.matchMedia("(any-pointer: coarse)");
+
+touchMediaQuery.addEventListener("change", resizeGame);
 
 
 // =======================
@@ -1458,9 +1973,6 @@ afficherCollisionsDebug();
 // OUTIL POUR DESSINER LES COLLISIONS
 // ======================================
 
-// Cet outil fonctionne uniquement
-// lorsque DEBUG_COLLISIONS est activé.
-
 if (DEBUG_COLLISIONS) {
 
     let dessinCollision = false;
@@ -1472,19 +1984,35 @@ if (DEBUG_COLLISIONS) {
     let rectangleTemporaire = null;
 
 
+    // Convertit les coordonnées de la souris
+    // en coordonnées réelles de la carte,
+    // en tenant compte du zoom et de la caméra.
+
     function getMapCoordinates(event) {
 
         const mapRect = map.getBoundingClientRect();
 
-        const scale = mapRect.width / map.offsetWidth;
-
         return {
 
-            x: (event.clientX - mapRect.left) / scale
-                - map.clientLeft,
+            x: clamp(
 
-            y: (event.clientY - mapRect.top) / scale
-                - map.clientTop
+                (event.clientX - mapRect.left) / cameraScale,
+
+                0,
+
+                mapWidth
+
+            ),
+
+            y: clamp(
+
+                (event.clientY - mapRect.top) / cameraScale,
+
+                0,
+
+                mapHeight
+
+            )
 
         };
 
@@ -1529,7 +2057,7 @@ if (DEBUG_COLLISIONS) {
 
     // REDIMENSIONNEMENT DU RECTANGLE
 
-    map.addEventListener("mousemove", function (event) {
+    window.addEventListener("mousemove", function (event) {
 
         if (!dessinCollision) {
 

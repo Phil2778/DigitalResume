@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -26,24 +25,17 @@
                 L'AVENTURE COMMENCE
             </p>
 
-            <!-- EMPLACEMENT DE LA FICHE -->
-
             <div id="start-profile-container">
-
-                <!-- FICHE DU PERSONNAGE -->
 
                 <article id="profile-card">
 
                     <header class="profile-header">
 
                         <span>CARTE DU JOUEUR</span>
-                        <span>★</span>
 
                     </header>
 
                     <div class="profile-content">
-
-                        <!-- PHOTO DE PROFIL -->
 
                         <div class="profile-photo">
 
@@ -54,75 +46,56 @@
 
                         </div>
 
-                        <!-- INFORMATIONS -->
-
                         <div class="profile-info">
 
                             <div class="profile-stat">
-
                                 <span class="stat-label">
                                     PRÉNOM
                                 </span>
-
                                 <span>Philipine</span>
-
                             </div>
 
                             <div class="profile-stat">
-
                                 <span class="stat-label">
                                     ÂGE
                                 </span>
-
                                 <span id="profile-age">
                                     25 ans
                                 </span>
-
                             </div>
 
                             <div class="profile-stat">
-
                                 <span class="stat-label">
                                     CLASSE
                                 </span>
-
-                                <span>Étudiante EPITECH</span>
-
+                                <span>Pré-MSC EPITECH</span>
                             </div>
 
                             <div class="profile-stat">
-
                                 <span class="stat-label">
                                     RÉGION
                                 </span>
-
                                 <span>Côte d'Azur</span>
-
                             </div>
 
                             <div class="profile-stat">
-
                                 <span class="stat-label">
                                     LANGUES
                                 </span>
-
                                 <span>
                                     Français<br>
                                     Anglais<br>
                                     Espagnol
                                 </span>
-
                             </div>
 
                         </div>
 
                     </div>
 
-                    <!-- QUÊTE PRINCIPALE -->
-
                     <div class="main-quest">
 
-                        <strong>★ QUÊTE PRINCIPALE</strong>
+                        <strong>[!] QUÊTE PRINCIPALE</strong>
 
                         <p>
                             Décrocher une alternance
@@ -134,8 +107,6 @@
                 </article>
 
             </div>
-
-            <!-- BOUTON MODE HISTOIRE -->
 
             <button id="start-button" type="button">
 
@@ -157,56 +128,49 @@
 
         <section id="game-screen">
 
-            <div id="map">
+            <!-- CAMÉRA -->
 
-                <!-- PERSONNAGE -->
+            <div id="camera-viewport">
 
-                <div id="player">
+                <!-- CARTE DU JEU -->
 
-                    <img
-                        src="images/player-down.png"
-                        alt="Philipine"
-                    >
+                <div id="map">
 
-                </div>
+                    <!-- PERSONNAGE -->
 
+                    <div id="player">
 
-                <!-- FLÈCHE DE GUIDAGE -->
+                        <img
+                            src="images/player-down.png"
+                            alt="Philipine"
+                        >
 
-                <div id="quest-arrow" aria-hidden="true">
+                    </div>
 
-                    <svg viewBox="0 0 40 40">
+                    <!-- FLÈCHE DE GUIDAGE -->
 
-                        <path
-                            d="M 8 12 L 20 24 L 32 12 L 32 21 L 20 33 L 8 21 Z"
-                            fill="#FFD93B"
-                            stroke="#63451F"
-                            stroke-width="2.5"
-                            stroke-linejoin="round"
-                        />
+                    <div id="quest-arrow" aria-hidden="true">
 
-                    </svg>
+                        <svg viewBox="0 0 40 40">
 
-                </div>
+                            <path
+                                d="M 8 12 L 20 24 L 32 12 L 32 21 L 20 33 L 8 21 Z"
+                                fill="#FFD93B"
+                                stroke="#63451F"
+                                stroke-width="2.5"
+                                stroke-linejoin="round"
+                            />
 
+                        </svg>
 
-                <!-- MESSAGE D'INTERACTION -->
-
-                <div id="interaction-message">
-                    E — Interagir
-                </div>
-
-
-                <!-- BOÎTE DE DIALOGUE -->
-
-                <div id="dialogue-box">
-
-                    <p id="dialogue-text"></p>
+                    </div>
 
                 </div>
 
             </div>
 
+
+            <!-- INTERFACE FIXE DU JEU -->
 
             <!-- BOUTON PROFIL -->
 
@@ -256,13 +220,84 @@
 
             </button>
 
+
+            <!-- MESSAGE D'INTERACTION -->
+
+            <div id="interaction-message">
+                E — Interagir
+            </div>
+
+
+            <!-- BOÎTE DE DIALOGUE FIXE -->
+
+            <div id="dialogue-box">
+
+                <p id="dialogue-text"></p>
+
+            </div>
+
+
+            <!-- COMMANDES TACTILES -->
+
+            <div id="touch-controls">
+
+                <!-- JOYSTICK -->
+
+                <div
+                    id="joystick"
+                    role="group"
+                    aria-label="Joystick de déplacement tactile"
+                >
+
+                    <div class="joystick-direction joystick-up">
+                        ▲
+                    </div>
+
+                    <div class="joystick-direction joystick-down">
+                        ▼
+                    </div>
+
+                    <div class="joystick-direction joystick-left">
+                        ◀
+                    </div>
+
+                    <div class="joystick-direction joystick-right">
+                        ▶
+                    </div>
+
+                    <div id="joystick-knob"></div>
+
+                </div>
+
+                <!-- BOUTON E -->
+
+                <div id="touch-action">
+
+                    <button
+                        id="interact-button"
+                        type="button"
+                        aria-label="Interagir"
+                    >
+                        E
+                    </button>
+
+                    <span id="touch-action-label">
+                        INTERAGIR
+                    </span>
+
+                </div>
+
+            </div>
+
         </section>
 
 
-        <!-- FENÊTRE DE PROFIL PENDANT LE JEU -->
+        <!-- FENÊTRE DE PROFIL -->
 
-        <dialog id="profile-modal"
-                aria-label="Fiche du personnage">
+        <dialog
+            id="profile-modal"
+            aria-label="Fiche du personnage"
+        >
 
             <div class="profile-window">
 
@@ -273,8 +308,6 @@
                 >
                     ✕
                 </button>
-
-                <!-- La fiche sera déplacée ici par JavaScript -->
 
                 <div id="game-profile-container"></div>
 
