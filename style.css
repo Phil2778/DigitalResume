@@ -1,6 +1,6 @@
-/* =========================
+/* =================
    RÉGLAGES GÉNÉRAUX
-   ========================= */
+   ================= */
 
 * {
     margin: 0;
@@ -21,9 +21,9 @@ body {
 }
 
 
-/* =========================
+/* ==================
    ÉCRAN DE DÉMARRAGE
-   ========================= */
+   ================== */
 
 #start-screen {
     width: 100%;
@@ -60,9 +60,9 @@ body {
 }
 
 
-/* =========================
+/* ============
    ÉCRAN DU JEU
-   ========================= */
+   ============ */
 
 #game-screen {
     display: none;
@@ -77,9 +77,9 @@ body {
 }
 
 
-/* =========================
+/* =================
    MAP ÎLE-DE-FRANCE
-   ========================= */
+   ================= */
 
 #map {
     position: relative;
@@ -114,10 +114,10 @@ body {
 
 /*
    Les bâtiments et chemins sont encore
-   présents dans index.html pour le moment.
+   présents dans index.html
 
-   On les cache simplement car ils sont
-   maintenant dessinés directement dans fond.png.
+   On les cache car ils sont
+   maintenant dessinés directement dans fond.png
 */
 
 #main-path,
@@ -133,9 +133,9 @@ body {
 }
 
 
-/* =========================
+/* ==========
    PERSONNAGE
-   ========================= */
+   ========== */
 
 #player {
     position: absolute;
@@ -143,8 +143,8 @@ body {
     width: 55px;
     height: 95px;
 
-    left: 423px;
-    top: 470px;
+    left: 410px;
+    top: 250px;
 
     display: flex;
     justify-content: center;
@@ -172,9 +172,9 @@ body {
 }
 
 
-/* =========================
+/* =====================
    MESSAGE E — INTERAGIR
-   ========================= */
+   ===================== */
 
 #interaction-message {
     display: none;
@@ -198,9 +198,9 @@ body {
 }
 
 
-/* =========================
+/* =================
    BOÎTE DE DIALOGUE
-   ========================= */
+   ================= */
 
 #dialogue-box {
     display: none;
@@ -228,9 +228,9 @@ body {
     line-height: 1.5;
 }
 
-/* =========================================
+/* =================
    RESPONSIVE DU JEU
-   ========================================= */
+   ================= */
 
 #game-screen {
     overflow: hidden;
