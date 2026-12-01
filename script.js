@@ -1,7 +1,7 @@
 // CONFIG JEU
 
 const DEBUG_COLLISIONS = false;
-const DEBUG_TRAVEL = true;
+const DEBUG_TRAVEL = false;
 
 // ELEMENTS HTML
 
@@ -3306,14 +3306,13 @@ const portfolioLinks = {
 
     projects: {
 
-        "digital-resume": "",
+        "digital-resume": "https://phil2778.github.io/DigitalResume/",
 
         "chronosphere": "",
 
-        "job-board": "",
+        "job-board": "https://phil2778.github.io/HireLoop/",
 
-        "footstep": ""
-
+        "footstep": "https://phil2778.github.io/FootStep/"
     }
 
 };
