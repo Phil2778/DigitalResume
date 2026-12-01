@@ -1,13 +1,9 @@
-// ========================
-// CONFIGURATION DU JEU
-// ========================
+// CONFIG JEU
 
 const DEBUG_COLLISIONS = false;
 const DEBUG_TRAVEL = true;
 
-// ========================
-// ÉLÉMENTS HTML
-// ========================
+// ELEMENTS HTML
 
 const startButton = document.getElementById("start-button");
 const startScreen = document.getElementById("start-screen");
@@ -20,9 +16,7 @@ let gameStarted = false;
 let transitioning = false;
 let gameCompleted = false;
 
-// ========================
-// CONFIGURATION DES MAPS
-// ========================
+// CONFIG MAP
 
 const maps = {
     paris: {
@@ -48,9 +42,7 @@ let currentMap = "paris";
 let mapWidth = maps.paris.width;
 let mapHeight = maps.paris.height;
 
-// ========================
-// FICHE DU PERSONNAGE
-// ========================
+// FICHE PERSONNAGE
 
 const profileCard = document.getElementById("profile-card");
 const profileButton = document.getElementById("profile-button");
@@ -62,9 +54,7 @@ const startProfileContainer = document.getElementById("start-profile-container")
 
 let profileOpen = false;
 
-// ========================
-// CALCUL AUTOMATIQUE DE L'ÂGE
-// ========================
+// CALCUL AUTOMATIQUE AGE
 
 function updateAge() {
     const birthDate = new Date(2001, 7, 27);
@@ -91,9 +81,7 @@ function updateAge() {
 
 updateAge();
 
-// ========================
 // PERSONNAGE
-// ========================
 
 const player = document.getElementById("player");
 const playerImage = player.querySelector("img");
@@ -107,9 +95,7 @@ const playerHeight = 95;
 const speed = 3;
 const keys = {};
 
-// ========================
 // SPRITES
-// ========================
 
 const sprites = {
     down: [
@@ -137,9 +123,7 @@ const sprites = {
     ]
 };
 
-// ========================
 // ANIMATION
-// ========================
 
 let currentFrame = 0;
 let lastAnimationTime = 0;
@@ -147,9 +131,7 @@ let direction = "down";
 
 const animationSpeed = 150;
 
-// ========================
 // INTERACTIONS
-// ========================
 
 const interactionMessage =
     document.getElementById("interaction-message");
@@ -165,21 +147,17 @@ let activeQuest = null;
 let dialoguePage = 0;
 let nearQuest = null;
 
-// Dialogue actuellement affiché.
+// dialogue actuel affiché
 
 let currentDialogues = [];
 let lockedDialogue = false;
 
-// ========================
-// FLÈCHE DE GUIDAGE
-// ========================
+// FLECHE GUIDE
 
 const questArrow = document.getElementById("quest-arrow");
 const arrowDistance = 70;
 
-// ========================
 // COMMANDES TACTILES
-// ========================
 
 const joystick = document.getElementById("joystick");
 const joystickKnob = document.getElementById("joystick-knob");
@@ -192,9 +170,7 @@ let joystickPointerId = null;
 
 const joystickDeadZone = 0.15;
 
-// ========================
-// RÉINITIALISATION COMMANDES
-// ========================
+// REINITIALISATION COMMANDES
 
 function clearKeys() {
     Object.keys(keys).forEach(function (key) {
@@ -204,9 +180,7 @@ function clearKeys() {
     resetJoystick();
 }
 
-// ========================
 // OUVERTURE DU PROFIL
-// ========================
 
 function openProfile() {
     if (
@@ -233,9 +207,7 @@ function openProfile() {
     closeProfileButton.focus();
 }
 
-// ========================
 // FERMETURE DU PROFIL
-// ========================
 
 function closeProfile() {
     if (!profileOpen) {
@@ -261,9 +233,7 @@ profileButton.addEventListener("click", openProfile);
 closeProfileButton.addEventListener("click", closeProfile);
 resumeButton.addEventListener("click", closeProfile);
 
-// ========================
-// CAMÉRA DYNAMIQUE
-// ========================
+// CAMERA DYNAMIQUE
 
 let cameraX = 0;
 let cameraY = 0;
@@ -309,9 +279,7 @@ function updateCamera() {
          scale(${cameraScale})`;
 }
 
-// ========================
 // JOYSTICK
-// ========================
 
 function updateJoystick(event) {
     const joystickRect = joystick.getBoundingClientRect();
@@ -428,9 +396,7 @@ joystick.addEventListener("pointerup", stopJoystick);
 joystick.addEventListener("pointercancel", stopJoystick);
 joystick.addEventListener("lostpointercapture", stopJoystick);
 
-// ========================
 // BOUTON TACTILE
-// ========================
 
 interactButton.addEventListener("click", function () {
     interact();
@@ -489,13 +455,11 @@ function updateTouchButton() {
     }
 }
 
-// ==================================
-// CHAPITRE 1 — QUÊTES ÎLE-DE-FRANCE
-// ==================================
+// CHAP 1 = QUETES IDF
 
 const parisQuests = [
 
-    // 1. LYCÉE
+    // LYCEE
 
     {
         id: "lycee",
@@ -528,7 +492,7 @@ const parisQuests = [
         ]
     },
 
-    // 2. CERGY
+    // CY FAC
 
     {
         id: "cergy",
@@ -562,7 +526,7 @@ const parisQuests = [
         ]
     },
 
-    // 3. CENTRE DE LOISIRS
+    // CENTRE LOISIRS
 
     {
         id: "centre-loisirs",
@@ -603,7 +567,7 @@ const parisQuests = [
         ]
     },
 
-    // 4. GOLF BLUEGREEN
+    // GOLF
 
     {
         id: "golf",
@@ -638,7 +602,7 @@ const parisQuests = [
         ]
     },
 
-    // 5. MONTPELLIER
+    // MONTPEL
 
     {
         id: "montpellier",
@@ -672,7 +636,7 @@ const parisQuests = [
         ]
     },
 
-    // 6. XPERTECH
+    // XPERTECH
 
     {
         id: "xpertech",
@@ -710,15 +674,11 @@ const parisQuests = [
     }
 ];
 
-// ================================
-// CHAPITRE 2 — QUÊTES CÔTE D'AZUR
-// ================================
+// CHAP 2 QUETES PACA
 
 const niceQuests = [
 
-    // ======================
-    // 1. AÉROPORT
-    // ======================
+    // 1. AEROPORT
 
     {
         id: "aeroport",
@@ -753,9 +713,7 @@ const niceQuests = [
         ]
     },
 
-    // ======================
-    // 2. MAISON — ANTIBES
-    // ======================
+    // MAISON ANTIBES
 
     {
         id: "maison",
@@ -790,10 +748,7 @@ const niceQuests = [
         ]
     },
 
-    // ======================
-    // 3. EPITECH — NICE
-    // ======================
-
+    // EPITECH
     {
         id: "epitech",
         name: "EPITECH Nice",
@@ -820,7 +775,7 @@ const niceQuests = [
 
         dialogues: [
 
-            // PAGE 1 — FORMATION
+            // PAGE 1 FORMATION
 
             "<strong>EPITECH NICE — SEPTEMBRE 2026</strong><br><br>" +
             "Intégration du programme Pré-MSc en informatique.<br><br>" +
@@ -828,7 +783,7 @@ const niceQuests = [
             "une pédagogie immersive, basée sur la pratique, " +
             "l'autonomie et la réalisation de projets.",
 
-            // PAGE 2 — PROGRAMMATION
+            // PAGE 2 PROGRAMMATION
 
             "<strong>COMPÉTENCES — PROGRAMMATION</strong><br><br>" +
             "• Python : algorithmique et développement de jeux<br>" +
@@ -837,7 +792,7 @@ const niceQuests = [
             "• C# : développement sous Unity<br>" +
             "• Bash : scripting et automatisation",
 
-            // PAGE 3 — DÉVELOPPEMENT WEB
+            // PAGE 3 DEV WEB
 
             "<strong>COMPÉTENCES — DÉVELOPPEMENT WEB</strong><br><br>" +
             "• HTML / CSS : interfaces responsive<br>" +
@@ -846,7 +801,7 @@ const niceQuests = [
             "• Node.js / EJS : développement d'applications web<br>" +
             "• API REST : communication client-serveur",
 
-            // PAGE 4 — ADMINISTRATION SYSTÈME
+            // PAGE 4 ADMIN SYS
 
             "<strong>COMPÉTENCES — SYSTÈMES ET RÉSEAUX</strong><br><br>" +
             "• Linux / Debian : administration système<br>" +
@@ -856,7 +811,7 @@ const niceQuests = [
             "• Docker : conteneurisation<br>" +
             "• Git / GitHub : gestion de versions",
 
-            // PAGE 5 — PROJETS
+            // PAGE 5 PROJETS
 
             "<strong>QUELQUES PROJETS INFORMATIQUES</strong><br><br>" +
             "• Digital Resume : CV interactif sous forme de RPG<br>" +
@@ -864,7 +819,7 @@ const niceQuests = [
             "• Job Board : plateforme de recrutement full-stack<br>" +
             "• FootStep : projet web",
 
-            // PAGE 6 — OBJECTIF
+            // PAGE 6 OBJECTIF
 
             "<strong>OBJECTIF PROFESSIONNEL</strong><br><br>" +
             "Poursuivre mon parcours en MSc à EPITECH " +
@@ -876,9 +831,7 @@ const niceQuests = [
         ]
     },
 
-    // ======================
-    // 4. PLAGE — LOISIRS
-    // ======================
+    // PLAGE LOISIRS
 
     {
         id: "plage",
@@ -901,7 +854,7 @@ const niceQuests = [
 
         dialogues: [
 
-            // PAGE 1 — CENTRES D'INTÉRÊT
+            // PAGE 1 HOBBIES
 
             "<strong>AU-DELÀ DE L'INFORMATIQUE...</strong><br><br>" +
 
@@ -917,7 +870,7 @@ const niceQuests = [
             "<strong>Engagement associatif</strong><br>" +
             "Bénévolat en refuge animalier.",
 
-            // PAGE 2 — INTRODUCTION DE LA DERNIÈRE QUÊTE
+            // PAGE 2 INTRO DERNIERE QUETE
 
             "<strong>UN ÉTRANGE ÉTABLISSEMENT...</strong><br><br>" +
             "Tiens... Quel est ce mystérieux bâtiment ?<br><br>" +
@@ -927,9 +880,7 @@ const niceQuests = [
         ]
     },
 
-    // ==========================
-    // 5. ÉTABLISSEMENT MYSTÈRE
-    // ==========================
+    // BATIMENT MYSTERE
 
     {
         id: "mystere",
@@ -955,7 +906,7 @@ const niceQuests = [
             y: 765
         },
 
-        // Conditions nécessaires au déblocage.
+        // conditions nécessaires au deblocage
 
         requires: [
             "aeroport",
@@ -964,7 +915,7 @@ const niceQuests = [
             "plage"
         ],
 
-        // Dialogue si le bâtiment est verrouillé.
+        // dialogue si le batiment est verrouillé
 
         lockedDialogues: [
             "<strong>ÉTABLISSEMENT MYSTÈRE</strong><br><br>" +
@@ -973,17 +924,17 @@ const niceQuests = [
             "avant de pouvoir y accéder."
         ],
 
-        // Dialogues après le déblocage.
+        // dialogues apres deblocage
 
         dialogues: [
 
-            // PAGE 1 — DÉBLOCAGE
+            // PAGE 1 DEBLOCAGE
 
             "<strong>ÉTABLISSEMENT MYSTÈRE</strong><br><br>" +
             "Toutes les étapes de l'aventure ont été découvertes.<br><br>" +
             "Une nouvelle destination se débloque...",
 
-            // PAGE 2 — RÉVÉLATION FINALE
+            // PAGE 2 REVELATION
 
             "<strong>ET SI CE PROCHAIN ÉTABLISSEMENT ÉTAIT LE VÔTRE ?</strong><br><br>" +
             "Mon parcours ne s'arrête pas ici.<br><br>" +
@@ -993,9 +944,7 @@ const niceQuests = [
     }
 ];
 
-// ========================
-// COLLISIONS FIXES — PARIS
-// ========================
+// COLLISIONS FIXES PARIS
 
 const parisDecorCollisions = [
 
@@ -1042,13 +991,11 @@ const parisDecorCollisions = [
     }
 ];
 
-// ========================
-// COLLISIONS FIXES — NICE
-// ========================
+// COLLISIONS FIXES NICE
 
 const niceDecorCollisions = [
 
-    // Piste de l'aéroport
+    // piste de l'aéroport
 
     {
         left: 300,
@@ -1057,7 +1004,7 @@ const niceDecorCollisions = [
         bottom: 310
     },
 
-    // Fontaine centrale
+    // fontaine centrale
 
     {
         left: 550,
@@ -1066,7 +1013,7 @@ const niceDecorCollisions = [
         bottom: 740
     },
 
-    // Mer
+    // mer
 
     {
         left: 0,
@@ -1076,9 +1023,7 @@ const niceDecorCollisions = [
     }
 ];
 
-// ========================
-// MODÈLES DES DÉCORS
-// ========================
+// MODELES DES DECORS
 
 const decorModels = {
     cypres: {
@@ -1098,9 +1043,7 @@ const decorModels = {
     }
 };
 
-// ========================
-// DÉCOR DYNAMIQUE — PARIS
-// ========================
+// DECOR DYN PARIS
 
 const parisDecorObjects = [
 
@@ -1202,7 +1145,7 @@ const parisDecorObjects = [
         }
     },
 
-    // CYPRÈS
+    // CYPRES
 
     {
         id: "cypres-1",
@@ -1433,17 +1376,13 @@ const parisDecorObjects = [
     }
 ];
 
-// ========================
-// DÉCOR DYNAMIQUE — NICE
-// ========================
+// DECOR DYN NICE
 
 const niceDecorObjects = [];
 
 let activeDecorObjects = [];
 
-// ========================
-// CHARGEMENT DU DÉCOR
-// ========================
+// CHARGEMENT DU DECOR
 
 function loadDecorObjects() {
     map.querySelectorAll(".decor-object")
@@ -1515,9 +1454,7 @@ function loadDecorObjects() {
     updateDecorDepth();
 }
 
-// ========================
 // PROFONDEUR DYNAMIQUE
-// ========================
 
 function updateDecorDepth() {
     const playerFeet = playerY + playerHeight;
@@ -1537,9 +1474,7 @@ function updateDecorDepth() {
     questArrow.style.zIndex = "10000";
 }
 
-// ========================
-// QUÊTES ET COLLISIONS ACTIVES
-// ========================
+// QUETES + COLLISIONS ACTIVES
 
 let quests = parisQuests;
 let decorCollisions = parisDecorCollisions;
@@ -1561,9 +1496,7 @@ function updateMapCollisions() {
 
 updateMapCollisions();
 
-// ========================
-// COLLISIONS DU PERSONNAGE
-// ========================
+// COLLISIONS PERSONNAGE
 
 function touchesCollision(nextX, nextY, collision) {
     const playerHitbox = {
@@ -1591,9 +1524,7 @@ function canMove(nextX, nextY) {
     });
 }
 
-// ========================
-// DÉTECTION DES INTERACTIONS
-// ========================
+// DETECTION INTERACTIONS
 
 function touchesInteraction(zone) {
     return (
@@ -1631,19 +1562,17 @@ function updateInteractions() {
     updateTouchButton();
 }
 
-// ========================
-// VÉRIFICATION DU DÉBLOCAGE
-// ========================
+// VERIF DEBLOCAGE
 
 function isQuestUnlocked(quest) {
 
-    // Les quêtes classiques sont toujours accessibles.
+    // quetes classiques = tjrs accessibles
 
     if (!quest.requires) {
         return true;
     }
 
-    // Vérifie chaque quête nécessaire.
+    // verifie chaque quete nécessaire
 
     return quest.requires.every(function (requiredId) {
         const requiredQuest = quests.find(function (item) {
@@ -1654,9 +1583,7 @@ function isQuestUnlocked(quest) {
     });
 }
 
-// ========================
 // OBJECTIF CHRONOLOGIQUE
-// ========================
 
 function getCurrentQuest() {
     return quests.find(function (quest) {
@@ -1664,9 +1591,7 @@ function getCurrentQuest() {
     });
 }
 
-// ========================
-// FLÈCHE DE GUIDAGE
-// ========================
+// FLECHE DE GUIDAGE
 
 function updateQuestArrow() {
     const currentQuest = getCurrentQuest();
@@ -1709,16 +1634,14 @@ function updateQuestArrow() {
     questArrow.style.display = "block";
 }
 
-// ========================
 // OUVERTURE DU DIALOGUE
-// ========================
 
 function openDialogue(quest) {
     activeQuest = quest;
     dialoguePage = 0;
     dialogueOpen = true;
 
-    // Vérifie si la quête est verrouillée.
+    // verifie si quete est verrouillee
 
     lockedDialogue = !isQuestUnlocked(quest);
 
@@ -1740,9 +1663,7 @@ function openDialogue(quest) {
     displayDialoguePage();
 }
 
-// ========================
 // AFFICHAGE DU DIALOGUE
-// ========================
 
 function displayDialoguePage() {
     let content = currentDialogues[dialoguePage];
@@ -1761,9 +1682,7 @@ function displayDialoguePage() {
     updateTouchButton();
 }
 
-// ========================
 // FERMETURE DU DIALOGUE
-// ========================
 
 function closeDialogue(validateQuest = false) {
 
@@ -1811,9 +1730,7 @@ function closeDialogue(validateQuest = false) {
     }
 }
 
-// ========================
 // INTERACTION
-// ========================
 
 function interact() {
     if (
@@ -1840,9 +1757,7 @@ function interact() {
     }
 }
 
-// ========================
-// FIN DU PREMIER CHAPITRE
-// ========================
+// FIN PREMIER CHAP
 
 function checkChapterCompletion() {
     if (
@@ -1861,9 +1776,7 @@ function checkChapterCompletion() {
     }
 }
 
-// ========================
-// FIN DE L'AVENTURE
-// ========================
+// FIN AVENTURE
 
 async function showEndingScreen() {
 
@@ -1890,18 +1803,18 @@ async function showEndingScreen() {
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Préchargement des sprites.
+    // prechargemnet sprites
 
     const loadedFrames = await rotationReady;
 
-    // ÉTAPE 1 — Transition lumineuse.
+    // STEP 1 = transition lumineuse
 
     endingFlash.hidden = false;
     endingFlash.classList.add("active");
 
     await endingWait(reducedMotion ? 0 : 800);
 
-    // ÉTAPE 2 — Apparition du nouvel écran.
+    // STEP 2 apparition du nouvel écran
 
     gameScreen.style.display = "none";
 
@@ -1917,13 +1830,13 @@ async function showEndingScreen() {
     endingFlash.classList.remove("active");
     endingFlash.hidden = true;
 
-    // ÉTAPE 3 — Apparition du personnage.
+    // STEP 3 apparition du personnage
 
     endingScreen.classList.add("character-visible");
 
     await endingWait(reducedMotion ? 0 : 900);
 
-    // ÉTAPE 4 — Rotation complète.
+    // STEP 4 360
 
     if (loadedFrames && !reducedMotion) {
         await playEndingRotation();
@@ -1931,19 +1844,19 @@ async function showEndingScreen() {
 
     await endingWait(reducedMotion ? 0 : 250);
 
-    // ÉTAPE 5 — Animation de victoire.
+    // STEP 5 anim victoire
 
     endingScreen.classList.add("victory");
 
     await endingWait(reducedMotion ? 0 : 850);
 
-    // ÉTAPE 6 — Apparition du titre.
+    // STEP 6 apparition du titre
 
     endingScreen.classList.add("title-visible");
 
     await endingWait(reducedMotion ? 0 : 1200);
 
-    // ÉTAPE 7 — Apparition du menu.
+    // STEP 7 = apparition du menu
 
     endingMenu.hidden = false;
 
@@ -1959,9 +1872,7 @@ async function showEndingScreen() {
     console.log("AVENTURE TERMINÉE !");
 }
 
-// ========================
-// PRÉCHARGEMENT DES IMAGES
-// ========================
+// PRECHARGEMENTS IMAGES
 
 function preloadImage(source) {
     return new Promise(function (resolve, reject) {
@@ -1981,7 +1892,7 @@ function preloadImage(source) {
     });
 }
 
-// Préchargement du décor.
+// prechargement du décor
 
 Object.values(decorModels).forEach(function (model) {
     preloadImage(model.image).catch(function (error) {
@@ -1989,7 +1900,7 @@ Object.values(decorModels).forEach(function (model) {
     });
 });
 
-// Préchargement de Nice.
+// prechargement de Nice
 
 const niceMapReady = preloadImage(maps.nice.image)
     .then(function (image) {
@@ -2000,9 +1911,7 @@ const niceMapReady = preloadImage(maps.nice.image)
         return null;
     });
 
-// ========================
 // CHANGEMENT DE CARTE
-// ========================
 
 function loadMap(mapName) {
     const mapConfig = maps[mapName];
@@ -2026,7 +1935,7 @@ function loadMap(mapName) {
     map.style.backgroundSize =
         `${mapWidth}px ${mapHeight}px`;
 
-    // Sélection des quêtes et collisions.
+    // selection des quetes et collisions
 
     if (currentMap === "paris") {
         quests = parisQuests;
@@ -2036,7 +1945,7 @@ function loadMap(mapName) {
         decorCollisions = niceDecorCollisions;
     }
 
-    // Réinitialisation des interactions.
+    // eeinitialisation des interactions
 
     dialogueOpen = false;
     activeQuest = null;
@@ -2052,7 +1961,7 @@ function loadMap(mapName) {
 
     gameScreen.classList.remove("dialogue-open");
 
-    // Position du personnage.
+    // position du perso
 
     playerX = mapConfig.spawnX;
     playerY = mapConfig.spawnY;
@@ -2065,7 +1974,7 @@ function loadMap(mapName) {
 
     playerImage.src = sprites[direction][0];
 
-    // Décor et collisions.
+    // decor + collisions
 
     loadDecorObjects();
     updateMapCollisions();
@@ -2088,9 +1997,7 @@ function loadMap(mapName) {
     );
 }
 
-// ========================
 // TRANSITION EN AVION
-// ========================
 
 async function startFlightTransition() {
     if (
@@ -2137,7 +2044,7 @@ async function startFlightTransition() {
         return;
     }
 
-    // Affichage de l'animation.
+    // affichage anim
 
     flightScreen.classList.add("active");
 
@@ -2181,9 +2088,7 @@ async function startFlightTransition() {
     }, flightDuration);
 }
 
-// ========================
-// COMMANDES CLAVIER
-// ========================
+// CMD CLAVIER
 
 const movementKeys = [
     "ArrowUp",
@@ -2205,7 +2110,7 @@ document.addEventListener("keydown", function (event) {
         ? event.key.toLowerCase()
         : event.key;
 
-    // F2 — Mode debug.
+    // F2 mode debug
 
     if (key === "F2") {
         event.preventDefault();
@@ -2218,7 +2123,7 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
-    // N — Tester Nice.
+    // N = tester Nice
 
     if (
         key === "n" &&
@@ -2234,7 +2139,7 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
-    // C — Fiche du personnage.
+    // C = fiche du perso
 
     if (key === "c") {
         if (!event.repeat) {
@@ -2254,7 +2159,7 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
-    // E — Interaction.
+    // E interaction
 
     if (key === "e") {
         if (!event.repeat) {
@@ -2264,15 +2169,15 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
-    // Déplacements.
+    // deplacements
 
     if (movementKeys.includes(key)) {
         event.preventDefault();
 
         if (dialogueOpen) {
 
-            // La dernière quête doit être validée
-            // volontairement avec E.
+            // la dernière quête doit être validée
+            // volontairement avec E
 
             if (activeQuest && activeQuest.id === "mystere") {
                 return;
@@ -2311,9 +2216,7 @@ document.addEventListener("visibilitychange", function () {
     }
 });
 
-// ========================
-// ANIMATION DU PERSONNAGE
-// ========================
+// ANIMATION PERSO
 
 function animatePlayer(moving) {
     if (
@@ -2344,9 +2247,7 @@ function animatePlayer(moving) {
     playerImage.src = sprites[direction][currentFrame];
 }
 
-// ========================
-// LIMITES DE LA CARTE
-// ========================
+// LIMITES DE LA MAP
 
 function clamp(value, min, max) {
     return Math.max(
@@ -2355,9 +2256,7 @@ function clamp(value, min, max) {
     );
 }
 
-// ========================
-// BOUCLE PRINCIPALE DU JEU
-// ========================
+// LOOP PRINCIPALE DU JEU
 
 let lastFrameTime = null;
 
@@ -2405,7 +2304,7 @@ function movePlayer(timestamp) {
             direction = "right";
         }
 
-        // Joystick.
+        // joystick
 
         if (joystickX !== 0 || joystickY !== 0) {
             dx = joystickX * speed;
@@ -2436,7 +2335,7 @@ function movePlayer(timestamp) {
     const previousX = playerX;
     const previousY = playerY;
 
-    // Déplacement horizontal.
+    // deplacement horizontal
 
     const nextX = clamp(
         playerX + dx,
@@ -2448,7 +2347,7 @@ function movePlayer(timestamp) {
         playerX = nextX;
     }
 
-    // Déplacement vertical.
+    // deplacements verticaux
 
     const nextY = clamp(
         playerY + dy,
@@ -2476,9 +2375,7 @@ function movePlayer(timestamp) {
     requestAnimationFrame(movePlayer);
 }
 
-// ========================
-// RESPONSIVE AUTOMATIQUE
-// ========================
+// RESPONSIVE AUTOMATIQUE!!!!!!!
 
 function resizeGame() {
     if (!gameStarted) {
@@ -2517,9 +2414,7 @@ touchMediaQuery.addEventListener(
     resizeGame
 );
 
-// ========================
 // MODE DEBUG
-// ========================
 
 let debugVisible = DEBUG_COLLISIONS;
 
@@ -2562,9 +2457,7 @@ function afficherZoneDebug(zone, couleur, nom) {
     map.appendChild(rectangle);
 }
 
-// ========================
-// AFFICHAGE DES COLLISIONS
-// ========================
+// AFFICHAGE COLLISIONS
 
 function afficherCollisionsDebug() {
     map.querySelectorAll(".debug-zone")
@@ -2607,9 +2500,7 @@ function afficherCollisionsDebug() {
     });
 }
 
-// ========================
 // OUTIL DE DESSIN DEBUG
-// ========================
 
 if (DEBUG_COLLISIONS) {
     let dessinCollision = false;
@@ -2638,7 +2529,7 @@ if (DEBUG_COLLISIONS) {
         };
     }
 
-    // Début du dessin.
+    // debut du dessin
 
     map.addEventListener("mousedown", function (event) {
         if (
@@ -2685,7 +2576,7 @@ if (DEBUG_COLLISIONS) {
         map.appendChild(rectangleTemporaire);
     });
 
-    // Redimensionnement du rectangle.
+    // redimension du rectangle
 
     window.addEventListener("mousemove", function (event) {
         if (
@@ -2712,7 +2603,7 @@ if (DEBUG_COLLISIONS) {
         rectangleTemporaire.style.height = height + "px";
     });
 
-    // Fin du dessin.
+    // fin du dessin
 
     window.addEventListener("mouseup", function (event) {
         if (!dessinCollision) {
@@ -2790,9 +2681,7 @@ POSITION DU DÉCOR :
     });
 }
 
-// ========================
-// ÉCRAN DE DÉMARRAGE
-// ========================
+// ECRAN DE DEMARRAGE
 
 startButton.addEventListener("click", function () {
     startScreen.style.display = "none";
@@ -2804,15 +2693,11 @@ startButton.addEventListener("click", function () {
     loadMap("paris");
 });
 
-// ========================
 // LANCEMENT DU JEU
-// ========================
 
 requestAnimationFrame(movePlayer);
 
-// =====================================
-// CINÉMATIQUE FINALE — ÉLÉMENTS HTML
-// =====================================
+// CINEMATIQUE FINALE (ELEEMNTS HTML)
 
 const endingScreen =
     document.getElementById("ending-screen");
@@ -2845,9 +2730,7 @@ const endingReplayButton =
     document.getElementById("ending-replay-button");
 
 
-// ========================
-// FENÊTRES DU MENU FINAL
-// ========================
+// FENETRES MENU FINAL
 
 const contactModal =
     document.getElementById("contact-modal");
@@ -2868,9 +2751,7 @@ const contactStatus =
     document.getElementById("contact-status");
 
 
-// ========================
-// SPRITES DE ROTATION
-// ========================
+// SPRITES DU 360
 
 const rotationFrames = Array.from(
     { length: 11 },
@@ -2880,9 +2761,7 @@ const rotationFrames = Array.from(
 const rotationSpeed = 100;
 
 
-// ========================
-// PRÉCHARGEMENT DES SPRITES
-// ========================
+// PRECHARGEMENT DES SPRITES
 
 const rotationReady = Promise.all(
     rotationFrames.map(source => preloadImage(source))
@@ -2897,9 +2776,7 @@ const rotationReady = Promise.all(
 });
 
 
-// ========================
 // FONCTION D'ATTENTE
-// ========================
 
 function endingWait(duration) {
 
@@ -2911,9 +2788,7 @@ function endingWait(duration) {
 }
 
 
-// ========================
-// ROTATION DU PERSONNAGE
-// ========================
+// ROTATION DU PERSO
 
 async function playEndingRotation() {
 
@@ -2925,15 +2800,13 @@ async function playEndingRotation() {
 
     }
 
-    // Retour à la position de face.
+    // retour a la position de face
 
     endingPlayer.src = rotationFrames[0];
 }
 
 
-// ========================
 // COULEURS DES CONFETTIS
-// ========================
 
 const endingParticleColors = [
 
@@ -2948,9 +2821,7 @@ const endingParticleColors = [
 ];
 
 
-// ========================
-// CRÉATION DES PARTICULES
-// ========================
+// CREATION PARTICULES
 
 function createEndingParticles() {
 
@@ -2964,7 +2835,7 @@ function createEndingParticles() {
         return;
     }
 
-    // CONFETTIS PIXELISÉS
+    // CONFETTIS PIXEL
 
     for (let i = 0; i < 65; i++) {
 
@@ -3024,7 +2895,7 @@ function createEndingParticles() {
     }
 
 
-    // ÉTOILES PIXELISÉES
+    // ETOILES PIXEL
 
     for (let i = 0; i < 28; i++) {
 
@@ -3057,14 +2928,12 @@ function createEndingParticles() {
 }
 
 
-// ========================
 // MENU FINAL INTERACTIF
-// ========================
 
 let selectedEndingOption = 0;
 
 
-// Récupère uniquement les boutons disponibles.
+// recupere uniquement les boutons disponibles
 
 function getEndingOptions() {
 
@@ -3078,7 +2947,7 @@ function getEndingOptions() {
 }
 
 
-// Sélection d'une option.
+// selection d'une option
 
 function selectEndingOption(index) {
 
@@ -3118,9 +2987,7 @@ function selectEndingOption(index) {
 }
 
 
-// ========================
-// NAVIGATION À LA SOURIS
-// ========================
+// NAVIGATION SOURIS
 
 endingMenu.querySelectorAll(
     ".ending-menu-button"
@@ -3174,9 +3041,7 @@ endingMenu.querySelectorAll(
 });
 
 
-// ========================
-// NAVIGATION AU CLAVIER
-// ========================
+// NAVIGATION CLAVIER
 
 document.addEventListener(
     "keydown",
@@ -3194,7 +3059,7 @@ document.addEventListener(
 
         const key = event.key.toLowerCase();
 
-        // Sélection vers le bas.
+        // select vers le bas
 
         if (
             key === "arrowdown" ||
@@ -3208,7 +3073,7 @@ document.addEventListener(
             );
         }
 
-        // Sélection vers le haut.
+        // select vers le haut
 
         if (
             key === "arrowup" ||
@@ -3222,7 +3087,7 @@ document.addEventListener(
             );
         }
 
-        // Validation.
+        // validation
 
         if (
             key === "e" ||
@@ -3250,9 +3115,7 @@ document.addEventListener(
 );
 
 
-// ========================
 // BOUTON ME CONTACTER
-// ========================
 
 endingContactButton.addEventListener(
     "click",
@@ -3268,7 +3131,7 @@ endingContactButton.addEventListener(
 );
 
 
-// Fermeture du formulaire.
+// fermeture du formulaire
 
 closeContactButton.addEventListener(
     "click",
@@ -3294,9 +3157,7 @@ contactModal.addEventListener(
 );
 
 
-// ========================
-// CONFIGURATION EMAILJS
-// ========================
+// CONFIG EMAILJS
 
 const EMAILJS_PUBLIC_KEY = "55bKYBqs6xCJDVbml";
 
@@ -3305,9 +3166,7 @@ const EMAILJS_SERVICE_ID = "service_digitalresume";
 const EMAILJS_TEMPLATE_ID = "template_1awd2yj";
 
 
-// ========================
-// FORMULAIRE DE CONTACT
-// ========================
+// FORM DE CONTACT
 
 const contactSubmitButton =
     document.getElementById("contact-submit");
@@ -3338,7 +3197,7 @@ contactForm.addEventListener(
 
         try {
 
-            // Envoi du formulaire via EmailJS.
+            // envoi via emailjs
 
             await emailjs.sendForm(
                 EMAILJS_SERVICE_ID,
@@ -3349,7 +3208,7 @@ contactForm.addEventListener(
                 }
             );
 
-            // Confirmation de l'envoi.
+            // confirmation d'envoi
 
             contactStatus.style.color = "#278447";
 
@@ -3363,7 +3222,7 @@ contactForm.addEventListener(
 
         } catch (error) {
 
-            // Gestion des erreurs.
+            // gestion des erreurs
 
             contactStatus.style.color = "#b83232";
 
@@ -3391,9 +3250,7 @@ contactForm.addEventListener(
 );
 
 
-// ========================
 // BOUTON MES PROJETS
-// ========================
 
 endingProjectsButton.addEventListener(
     "click",
@@ -3409,7 +3266,7 @@ endingProjectsButton.addEventListener(
 );
 
 
-// Fermeture du journal des projets.
+// fermeture de page projets
 
 closeProjectsButton.addEventListener(
     "click",
@@ -3435,11 +3292,9 @@ projectsModal.addEventListener(
 );
 
 
-// ========================
 // LIENS EXTERNES
-// ========================
 
-// À compléter avec tes véritables liens.
+// a completer !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 const portfolioLinks = {
 
@@ -3464,9 +3319,7 @@ const portfolioLinks = {
 };
 
 
-// ========================
 // OUVERTURE DES LIENS
-// ========================
 
 function configureExternalLink(button, url) {
 
@@ -3494,7 +3347,7 @@ function configureExternalLink(button, url) {
 }
 
 
-// LinkedIn.
+// linkedin
 
 configureExternalLink(
 
@@ -3504,7 +3357,7 @@ configureExternalLink(
 
 );
 
-// GitHub.
+// github
 
 const endingGithubButton =
     document.getElementById("ending-github-button");
@@ -3518,7 +3371,7 @@ configureExternalLink(
 );
 
 
-// CV classique.
+// cv classique
 
 configureExternalLink(
 
@@ -3529,7 +3382,7 @@ configureExternalLink(
 );
 
 
-// Liens vers les projets.
+// liens vers les projets
 
 document.querySelectorAll(
     ".project-link"
@@ -3548,9 +3401,7 @@ document.querySelectorAll(
 });
 
 
-// ========================
-// REJOUER L'AVENTURE
-// ========================
+// REJOUER
 
 endingReplayButton.addEventListener(
     "click",
@@ -3568,7 +3419,7 @@ endingReplayButton.addEventListener(
 
 function restartAdventure() {
 
-    // Réinitialisation des quêtes de Paris.
+    // reinitialisation quetes de Paris
 
     parisQuests.forEach(function (quest) {
 
@@ -3576,7 +3427,7 @@ function restartAdventure() {
 
     });
 
-    // Réinitialisation des quêtes de Nice.
+    // rienitialisation des quetes Nice
 
     niceQuests.forEach(function (quest) {
 
@@ -3584,7 +3435,7 @@ function restartAdventure() {
 
     });
 
-    // Réinitialisation des variables.
+    // reinitialisation des variables
 
     gameCompleted = false;
     gameStarted = false;
@@ -3602,7 +3453,7 @@ function restartAdventure() {
 
     clearKeys();
 
-    // Fermeture des fenêtres éventuelles.
+    // fermeture des fenetres eventuelles
 
     if (contactModal.open) {
         contactModal.close();
@@ -3612,7 +3463,7 @@ function restartAdventure() {
         projectsModal.close();
     }
 
-    // Réinitialisation de la cinématique.
+    // reinit cinematique
 
     endingScreen.classList.remove(
 
@@ -3642,7 +3493,7 @@ function restartAdventure() {
 
     });
 
-    // Réinitialisation du jeu.
+    // reinit du jeu
 
     gameScreen.classList.remove(
         "transitioning",
@@ -3655,7 +3506,7 @@ function restartAdventure() {
 
     gameScreen.style.display = "none";
 
-    // Retour à l'écran d'accueil.
+    // retour à ecran d'accueil
 
     startScreen.style.display = "flex";
 
@@ -3663,14 +3514,12 @@ function restartAdventure() {
 }
 
 
-// =================================
-// MODE DEBUG — TEST DE LA CINÉMATIQUE
-// =================================
+// MODE DEBUG, TEST DE LA CINEMATIQUE
 
 const DEBUG_ENDING = true;
 
 
-// Touche F — Lancer directement la fin du jeu.
+// touche F = lancer directement fin du jeu
 
 document.addEventListener(
     "keydown",
