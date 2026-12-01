@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -49,44 +50,59 @@
                         <div class="profile-info">
 
                             <div class="profile-stat">
+
                                 <span class="stat-label">
                                     PRÉNOM
                                 </span>
+
                                 <span>Philipine</span>
+
                             </div>
 
                             <div class="profile-stat">
+
                                 <span class="stat-label">
                                     ÂGE
                                 </span>
+
                                 <span id="profile-age">
                                     25 ans
                                 </span>
+
                             </div>
 
                             <div class="profile-stat">
+
                                 <span class="stat-label">
                                     CLASSE
                                 </span>
+
                                 <span>Pré-MSC EPITECH</span>
+
                             </div>
 
                             <div class="profile-stat">
+
                                 <span class="stat-label">
                                     RÉGION
                                 </span>
+
                                 <span>Côte d'Azur</span>
+
                             </div>
 
                             <div class="profile-stat">
+
                                 <span class="stat-label">
                                     LANGUES
                                 </span>
+
                                 <span>
                                     Français<br>
                                     Anglais<br>
                                     Espagnol
                                 </span>
+
                             </div>
 
                         </div>
@@ -132,8 +148,6 @@
 
             <div id="camera-viewport">
 
-                <!-- CARTE DU JEU -->
-
                 <div id="map">
 
                     <!-- PERSONNAGE -->
@@ -146,6 +160,7 @@
                         >
 
                     </div>
+
 
                     <!-- FLÈCHE DE GUIDAGE -->
 
@@ -169,8 +184,6 @@
 
             </div>
 
-
-            <!-- INTERFACE FIXE DU JEU -->
 
             <!-- BOUTON PROFIL -->
 
@@ -228,7 +241,7 @@
             </div>
 
 
-            <!-- BOÎTE DE DIALOGUE FIXE -->
+            <!-- BOÎTE DE DIALOGUE -->
 
             <div id="dialogue-box">
 
@@ -240,8 +253,6 @@
             <!-- COMMANDES TACTILES -->
 
             <div id="touch-controls">
-
-                <!-- JOYSTICK -->
 
                 <div
                     id="joystick"
@@ -269,6 +280,7 @@
 
                 </div>
 
+
                 <!-- BOUTON E -->
 
                 <div id="touch-action">
@@ -290,6 +302,629 @@
             </div>
 
         </section>
+
+
+        <!-- TRANSITION ENTRE LES DEUX CARTES -->
+
+        <section
+            id="flight-screen"
+            aria-label="Transition vers la Côte d'Azur"
+            aria-hidden="true"
+        >
+
+            <!-- NUAGES -->
+
+            <div class="flight-cloud cloud-one"></div>
+
+            <div class="flight-cloud cloud-two"></div>
+
+            <div class="flight-cloud cloud-three"></div>
+
+            <div class="flight-cloud cloud-four"></div>
+
+
+            <!-- INFORMATIONS DU VOL -->
+
+            <div class="flight-route">
+
+                <span>PARIS</span>
+
+                <div class="flight-route-line"></div>
+
+                <span>NICE</span>
+
+            </div>
+
+
+            <!-- AVION -->
+
+            <div id="flight-plane">
+
+                <svg
+                    viewBox="0 0 240 120"
+                    aria-hidden="true"
+                    shape-rendering="crispEdges"
+                >
+
+                    <!-- AILE ARRIÈRE -->
+
+                    <path
+                        d="M100 48 L65 8 H90 L145 48 Z"
+                        fill="#aabed0"
+                        stroke="#304b66"
+                        stroke-width="3"
+                    />
+
+                    <!-- QUEUE -->
+
+                    <path
+                        d="M25 47 L10 12 H35 L65 47 Z"
+                        fill="#527eac"
+                        stroke="#304b66"
+                        stroke-width="3"
+                    />
+
+                    <!-- FUSELAGE -->
+
+                    <path
+                        d="M12 48 H195 L225 58
+                           L235 68 L218 79
+                           H45 L12 65 Z"
+                        fill="#f8f8ed"
+                        stroke="#304b66"
+                        stroke-width="3"
+                    />
+
+                    <!-- BANDE BLEUE -->
+
+                    <path
+                        d="M20 68 H230 L218 79 H45 Z"
+                        fill="#527eac"
+                    />
+
+                    <!-- VITRES -->
+
+                    <path
+                        d="M198 51 L216 58 H198 Z"
+                        fill="#304b66"
+                    />
+
+                    <g fill="#304b66">
+
+                        <rect x="50" y="55" width="8" height="8"/>
+                        <rect x="65" y="55" width="8" height="8"/>
+                        <rect x="80" y="55" width="8" height="8"/>
+                        <rect x="95" y="55" width="8" height="8"/>
+                        <rect x="110" y="55" width="8" height="8"/>
+                        <rect x="125" y="55" width="8" height="8"/>
+                        <rect x="140" y="55" width="8" height="8"/>
+                        <rect x="155" y="55" width="8" height="8"/>
+                        <rect x="170" y="55" width="8" height="8"/>
+
+                    </g>
+
+                    <!-- AILE AVANT -->
+
+                    <path
+                        d="M110 72 L80 110 H108 L160 72 Z"
+                        fill="#d2dfe8"
+                        stroke="#304b66"
+                        stroke-width="3"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <!-- TITRE DU CHAPITRE -->
+
+            <div class="flight-chapter">
+
+                <p>CHAPITRE 2</p>
+
+                <h2>UN NOUVEAU DÉPART</h2>
+
+                <span>Nice — Côte d'Azur</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- TRANSITION LUMINEUSE FINALE       -->
+        <!-- ================================= -->
+
+        <div
+            id="ending-flash"
+            aria-hidden="true"
+            hidden
+        ></div>
+
+
+        <!-- ================================= -->
+        <!-- CINÉMATIQUE FINALE               -->
+        <!-- ================================= -->
+
+        <section
+            id="ending-screen"
+            aria-label="Fin de l'aventure"
+            hidden
+        >
+
+            <!-- DÉCOR DE LA CINÉMATIQUE -->
+
+            <div
+                id="ending-background"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- EFFETS LUMINEUX -->
+
+            <div
+                id="ending-light"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- ÉTOILES ET CONFETTIS -->
+
+            <div
+                id="ending-particles"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- CONTENU DE LA CINÉMATIQUE -->
+
+            <div id="ending-content">
+
+
+                <!-- MESSAGE DE VICTOIRE -->
+
+                <div id="ending-achievement">
+
+                    <span class="achievement-line"></span>
+
+                    <p>
+                        AVENTURE TERMINÉE
+                    </p>
+
+                    <span class="achievement-line"></span>
+
+                </div>
+
+
+                <!-- PERSONNAGE ANIMÉ -->
+
+                <div id="ending-character-stage">
+
+                    <div
+                        id="ending-character-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        id="ending-character-shadow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <img
+                        id="ending-player"
+                        src="images/1.png"
+                        alt="Philipine"
+                        draggable="false"
+                    >
+
+                </div>
+
+
+                <!-- TITRE FINAL -->
+
+                <div id="ending-title-container">
+
+                    <p id="ending-chapter">
+                        CHAPITRE 3
+                    </p>
+
+                    <h2 id="ending-title">
+                        À VOUS D'ÉCRIRE LA SUITE
+                    </h2>
+
+                    <p id="ending-subtitle">
+                        Une nouvelle aventure commence...
+                    </p>
+
+                </div>
+
+
+                <!-- MENU FINAL -->
+
+                <nav
+                    id="ending-menu"
+                    aria-label="Menu de fin d'aventure"
+                    hidden
+                >
+
+                    <button
+                        id="ending-contact-button"
+                        class="ending-menu-button"
+                        type="button"
+                    >
+
+                        <span class="ending-cursor">▶</span>
+
+                        <span>ME CONTACTER</span>
+
+                    </button>
+
+
+                    <button
+                        id="ending-projects-button"
+                        class="ending-menu-button"
+                        type="button"
+                    >
+
+                        <span class="ending-cursor">▶</span>
+
+                        <span>DÉCOUVRIR MES PROJETS</span>
+
+                    </button>
+
+                    <button
+                        id="ending-github-button"
+                        class="ending-menu-button"
+                        type="button"
+                    >
+                        <span class="ending-cursor">▶</span>
+
+                        <span>MON GITHUB</span>
+
+                    </button>
+
+                    <button
+                        id="ending-linkedin-button"
+                        class="ending-menu-button"
+                        type="button"
+                        disabled
+                    >
+
+                        <span class="ending-cursor">▶</span>
+
+                        <span>MON LINKEDIN</span>
+
+                    </button>
+
+
+                    <button
+                        id="ending-cv-button"
+                        class="ending-menu-button"
+                        type="button"
+                        disabled
+                    >
+
+                        <span class="ending-cursor">▶</span>
+
+                        <span>MON CV CLASSIQUE</span>
+
+                    </button>
+
+
+                    <button
+                        id="ending-replay-button"
+                        class="ending-menu-button"
+                        type="button"
+                    >
+
+                        <span class="ending-cursor">▶</span>
+
+                        <span>REJOUER L'AVENTURE</span>
+
+                    </button>
+
+
+                    <!-- COMMANDES DU MENU -->
+
+                    <p id="ending-controls">
+
+                        ↑ ↓ Sélectionner — E Valider
+
+                    </p>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- FORMULAIRE DE CONTACT            -->
+        <!-- ================================= -->
+
+        <dialog
+            id="contact-modal"
+            aria-labelledby="contact-title"
+        >
+
+            <div class="ending-window">
+
+                <button
+                    id="close-contact"
+                    class="ending-close-button"
+                    type="button"
+                    aria-label="Fermer le formulaire"
+                >
+                    ✕
+                </button>
+
+
+                <h2 id="contact-title">
+                    UNE NOUVELLE QUÊTE ?
+                </h2>
+
+                <p class="contact-intro">
+
+                    Vous souhaitez poursuivre
+                    cette aventure avec moi ?
+
+                </p>
+
+
+                <form id="contact-form">
+
+                    <div class="contact-field">
+
+                        <label for="contact-name">
+                            NOM ET PRÉNOM
+                        </label>
+
+                        <input
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Votre nom"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="contact-field">
+
+                        <label for="contact-company">
+                            ENTREPRISE
+                        </label>
+
+                        <input
+                            id="contact-company"
+                            name="company"
+                            type="text"
+                            autocomplete="organization"
+                            placeholder="Votre entreprise"
+                        >
+
+                    </div>
+
+
+                    <div class="contact-field">
+
+                        <label for="contact-email">
+                            ADRESSE E-MAIL
+                        </label>
+
+                        <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="Votre adresse e-mail"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="contact-field">
+
+                        <label for="contact-message">
+                            MESSAGE
+                        </label>
+
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            rows="5"
+                            placeholder="Votre message..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        id="contact-submit"
+                        type="submit"
+                    >
+
+                        <span class="menu-cursor">▶</span>
+
+                        ENVOYER LE MESSAGE
+
+                    </button>
+
+
+                    <p
+                        id="contact-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- ================================= -->
+        <!-- PORTFOLIO DES PROJETS             -->
+        <!-- ================================= -->
+
+        <dialog
+            id="projects-modal"
+            aria-labelledby="projects-title"
+        >
+
+            <div class="ending-window">
+
+                <button
+                    id="close-projects"
+                    class="ending-close-button"
+                    type="button"
+                    aria-label="Fermer les projets"
+                >
+                    ✕
+                </button>
+
+
+                <h2 id="projects-title">
+                    JOURNAL DES PROJETS
+                </h2>
+
+
+                <div id="projects-list">
+
+
+                    <!-- DIGITAL RESUME -->
+
+                    <article class="project-card">
+
+                        <span class="project-number">
+                            PROJET 01
+                        </span>
+
+                        <h3>Digital Resume</h3>
+
+                        <p>
+                            CV interactif sous forme de RPG.
+                        </p>
+
+                        <span class="project-technologies">
+
+                            HTML / CSS / JavaScript
+
+                        </span>
+
+                        <button
+                            class="project-link"
+                            type="button"
+                            data-project="digital-resume"
+                            disabled
+                        >
+                            VOIR LE PROJET
+                        </button>
+
+                    </article>
+
+
+                    <!-- CHRONOSPHÈRE -->
+
+                    <article class="project-card">
+
+                        <span class="project-number">
+                            PROJET 02
+                        </span>
+
+                        <h3>Chronosphère</h3>
+
+                        <p>
+                            Jeu vidéo 3D sous Unity.
+                        </p>
+
+                        <span class="project-technologies">
+
+                            Unity / C#
+
+                        </span>
+
+                        <button
+                            class="project-link"
+                            type="button"
+                            data-project="chronosphere"
+                            disabled
+                        >
+                            VOIR LE PROJET
+                        </button>
+
+                    </article>
+
+
+                    <!-- JOB BOARD -->
+
+                    <article class="project-card">
+
+                        <span class="project-number">
+                            PROJET 03
+                        </span>
+
+                        <h3>Job Board</h3>
+
+                        <p>
+                            Plateforme de recrutement full-stack.
+                        </p>
+
+                        <span class="project-technologies">
+
+                            Node.js / EJS / SQL / Docker
+
+                        </span>
+
+                        <button
+                            class="project-link"
+                            type="button"
+                            data-project="job-board"
+                            disabled
+                        >
+                            VOIR LE PROJET
+                        </button>
+
+                    </article>
+
+
+                    <!-- FOOTSTEP -->
+
+                    <article class="project-card">
+
+                        <span class="project-number">
+                            PROJET 04
+                        </span>
+
+                        <h3>FootStep</h3>
+
+                        <p>
+                            Projet de développement web.
+                        </p>
+
+                        <button
+                            class="project-link"
+                            type="button"
+                            data-project="footstep"
+                            disabled
+                        >
+                            VOIR LE PROJET
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </dialog>
 
 
         <!-- FENÊTRE DE PROFIL -->
@@ -325,8 +960,11 @@
 
     </main>
 
-    <script src="script.js"></script>
+<!-- EMAILJS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+<script src="script.js"></script>
 
 </body>
-
 </html>

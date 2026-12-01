@@ -12,9 +12,7 @@ body {
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-
     overflow: hidden;
-
     font-family: "Courier New", monospace;
 }
 
@@ -23,7 +21,12 @@ button {
     cursor: pointer;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 #game {
+    position: relative;
     width: 100%;
     height: 100%;
 }
@@ -42,7 +45,6 @@ button {
     align-items: center;
 
     padding: 30px 20px;
-
     overflow-y: auto;
 
     background: repeating-linear-gradient(
@@ -60,7 +62,6 @@ button {
     margin-top: auto;
 
     font-size: clamp(26px, 6vw, 65px);
-
     font-weight: 900;
     text-align: center;
     letter-spacing: 3px;
@@ -79,9 +80,7 @@ button {
     margin-bottom: 30px;
 
     font-size: clamp(11px, 2vw, 16px);
-
     letter-spacing: 3px;
-
     font-weight: bold;
     text-align: center;
 }
@@ -99,7 +98,6 @@ button {
 
 #profile-card {
     width: 100%;
-
     padding: 7px;
 
     background-color: #f8f8ed;
@@ -115,7 +113,6 @@ button {
 
 .profile-header {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
 
@@ -125,19 +122,15 @@ button {
     color: white;
 
     font-size: clamp(12px, 2vw, 17px);
-
     font-weight: bold;
-
     letter-spacing: 2px;
 
     border-bottom: 3px solid #344d65;
 }
 
-
 .profile-content {
     display: flex;
     align-items: center;
-
     gap: 20px;
 
     padding: 20px 12px;
@@ -150,9 +143,7 @@ button {
 
 .profile-photo {
     width: 35%;
-
     aspect-ratio: 3 / 4;
-
     flex-shrink: 0;
 
     border: 4px solid #52748a;
@@ -189,19 +180,16 @@ button {
     flex-direction: column;
 
     gap: 4px;
-
     padding: 7px 0;
 
     border-bottom: 2px dotted #a7b5be;
 
     font-size: clamp(11px, 2vw, 15px);
-
     line-height: 1.4;
 }
 
 .stat-label {
     color: #375f88;
-
     font-weight: bold;
     letter-spacing: 1px;
 }
@@ -213,7 +201,6 @@ button {
 
 .main-quest {
     margin: 6px;
-
     padding: 12px;
 
     background-color: #fff1b7;
@@ -223,13 +210,11 @@ button {
     color: #594b25;
 
     font-size: clamp(11px, 2vw, 15px);
-
     line-height: 1.6;
 }
 
 .main-quest strong {
     display: block;
-
     margin-bottom: 5px;
 
     color: #80621f;
@@ -255,7 +240,6 @@ button {
     color: #304b66;
 
     font-size: clamp(13px, 2.5vw, 20px);
-
     font-weight: bold;
     text-align: center;
 
@@ -285,14 +269,12 @@ button {
 
 .menu-cursor {
     display: inline-block;
-
     margin-right: 7px;
 
     animation: cursorBlink 1s steps(2) infinite;
 }
 
 @keyframes cursorBlink {
-
     50% {
         opacity: 0;
     }
@@ -303,9 +285,7 @@ button {
     margin-bottom: auto;
 
     font-size: clamp(11px, 2vw, 14px);
-
     text-align: center;
-
     line-height: 1.5;
 }
 
@@ -348,7 +328,7 @@ button {
 
 
 /* =================
-   MAP ÎLE-DE-FRANCE
+   CARTE DU JEU
    ================= */
 
 #map {
@@ -363,9 +343,7 @@ button {
     background-image: url("images/fond.png");
 
     background-size: 900px 600px;
-
     background-repeat: no-repeat;
-
     background-position: top left;
 
     image-rendering: pixelated;
@@ -392,7 +370,6 @@ button {
     top: 250px;
 
     display: flex;
-
     justify-content: center;
     align-items: center;
 
@@ -406,7 +383,6 @@ button {
     height: 100%;
 
     object-fit: contain;
-
     image-rendering: pixelated;
 
     user-select: none;
@@ -447,7 +423,6 @@ button {
 }
 
 @keyframes arrowPulse {
-
     0% {
         transform: scale(0.75);
     }
@@ -485,7 +460,6 @@ button {
     box-shadow: 3px 3px 0 #222;
 
     font-family: monospace;
-
     font-size: clamp(13px, 2vw, 18px);
 
     white-space: nowrap;
@@ -511,11 +485,9 @@ button {
     transform: translateX(-50%);
 
     width: calc(100% - 40px);
-
     max-width: 850px;
 
     min-height: 110px;
-
     max-height: 55%;
 
     overflow-y: auto;
@@ -529,7 +501,6 @@ button {
     box-shadow: 4px 4px 0 #222;
 
     font-family: monospace;
-
     font-size: clamp(14px, 2vw, 19px);
 
     z-index: 25;
@@ -556,13 +527,11 @@ button {
     align-items: center;
 
     gap: 8px;
-
     padding: 8px 12px;
 
     min-height: 44px;
 
     background-color: #f8f8ed;
-
     color: #304b66;
 
     border: 3px solid #344d65;
@@ -601,7 +570,6 @@ button {
     margin: auto;
 
     width: min(94vw, 620px);
-
     max-height: 94dvh;
 
     padding: 12px;
@@ -676,7 +644,6 @@ button {
     left: 0;
 
     width: 100%;
-
     height: 140px;
 
     padding: 12px 24px;
@@ -708,7 +675,6 @@ button {
     background-color: rgba(52, 67, 77, 0.78);
 
     border: 3px solid #8296a3;
-
     border-radius: 50%;
 
     box-shadow:
@@ -787,7 +753,6 @@ button {
     background-color: #f8f8ed;
 
     border: 3px solid #8296a3;
-
     border-radius: 50%;
 
     box-shadow:
@@ -856,12 +821,1598 @@ button {
 
     font-size: 11px;
     font-weight: bold;
-
     letter-spacing: 1px;
 
     text-shadow:
         1px 1px 2px black,
         -1px -1px 2px black;
+}
+
+
+/* ==========================
+   TRANSITION ANIMÉE EN AVION
+   ========================== */
+
+#flight-screen {
+    display: none;
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        #5198ce,
+        #9cd6ee 65%,
+        #d5edf7
+    );
+
+    z-index: 100;
+
+    user-select: none;
+}
+
+#flight-screen.active {
+    display: block;
+
+    animation: flightScene 6s linear forwards;
+}
+
+
+/* TRAJET PARIS — NICE */
+
+.flight-route {
+    position: absolute;
+
+    top: 12%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    width: min(80%, 420px);
+
+    font-size: clamp(13px, 3vw, 22px);
+    font-weight: bold;
+
+    color: #304b66;
+
+    z-index: 3;
+}
+
+.flight-route-line {
+    position: relative;
+
+    height: 4px;
+
+    flex: 1;
+
+    background-color: #f8f8ed;
+
+    border: 1px solid #304b66;
+}
+
+.flight-route-line::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 0;
+
+    width: 10px;
+    height: 10px;
+
+    background-color: #ffe36a;
+
+    border: 2px solid #304b66;
+
+    transform: translateY(-50%);
+}
+
+#flight-screen.active .flight-route-line::after {
+    animation: routeProgress 5s linear forwards;
+}
+
+@keyframes routeProgress {
+    from {
+        left: 0;
+    }
+
+    to {
+        left: calc(100% - 10px);
+    }
+}
+
+
+/* AVION */
+
+#flight-plane {
+    position: absolute;
+
+    top: 42%;
+    left: 50%;
+
+    width: clamp(140px, 32vw, 350px);
+
+    transform: translate(-50%, -50%);
+
+    z-index: 4;
+}
+
+#flight-plane svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+#flight-screen.active #flight-plane {
+    animation: planeFlight 6s ease-in-out forwards;
+}
+
+@keyframes planeFlight {
+    0% {
+        transform:
+            translate(-220%, 35%)
+            rotate(-12deg);
+    }
+
+    25% {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    45% {
+        transform:
+            translate(-50%, -60%)
+            rotate(-2deg);
+    }
+
+    65% {
+        transform:
+            translate(-50%, -45%)
+            rotate(2deg);
+    }
+
+    80% {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    100% {
+        transform:
+            translate(220%, -110%)
+            rotate(-8deg);
+    }
+}
+
+
+/* NUAGES */
+
+.flight-cloud {
+    position: absolute;
+
+    width: 180px;
+    height: 42px;
+
+    background-color: #f5fbff;
+
+    box-shadow:
+        18px -18px 0 #f5fbff,
+        55px -35px 0 #f5fbff,
+        95px -15px 0 #f5fbff,
+        25px 10px 0 #deedf5;
+
+    opacity: 0.85;
+
+    pointer-events: none;
+}
+
+.cloud-one {
+    top: 25%;
+    left: -250px;
+
+    transform: scale(0.8);
+}
+
+.cloud-two {
+    top: 55%;
+    left: -250px;
+
+    transform: scale(1.2);
+}
+
+.cloud-three {
+    top: 75%;
+    left: -250px;
+
+    transform: scale(0.65);
+}
+
+.cloud-four {
+    top: 12%;
+    left: -250px;
+
+    transform: scale(0.5);
+}
+
+#flight-screen.active .cloud-one {
+    animation: cloudTravel 5s linear infinite;
+}
+
+#flight-screen.active .cloud-two {
+    animation: cloudTravel 4s linear infinite;
+    animation-delay: -2s;
+}
+
+#flight-screen.active .cloud-three {
+    animation: cloudTravel 7s linear infinite;
+    animation-delay: -3s;
+}
+
+#flight-screen.active .cloud-four {
+    animation: cloudTravel 8s linear infinite;
+    animation-delay: -5s;
+}
+
+@keyframes cloudTravel {
+    from {
+        left: calc(100% + 250px);
+    }
+
+    to {
+        left: -300px;
+    }
+}
+
+
+/* TITRE DU NOUVEAU CHAPITRE */
+
+.flight-chapter {
+    position: absolute;
+
+    bottom: 13%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    color: #304b66;
+
+    z-index: 5;
+
+    opacity: 0;
+}
+
+#flight-screen.active .flight-chapter {
+    animation: chapterAppear 3.8s ease forwards;
+    animation-delay: 1.2s;
+}
+
+.flight-chapter p {
+    margin-bottom: 12px;
+
+    font-size: clamp(14px, 3vw, 24px);
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.flight-chapter h2 {
+    margin-bottom: 15px;
+
+    font-size: clamp(24px, 5vw, 55px);
+    font-weight: 900;
+
+    color: #ffe36a;
+
+    -webkit-text-stroke: 1px #304b66;
+
+    text-shadow: 3px 3px 0 #304b66;
+}
+
+.flight-chapter span {
+    font-size: clamp(12px, 3vw, 20px);
+    font-weight: bold;
+}
+
+@keyframes chapterAppear {
+    0% {
+        opacity: 0;
+    }
+
+    20%,
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* FONDU DE TRANSITION */
+
+@keyframes flightScene {
+    0% {
+        opacity: 0;
+    }
+
+    8%,
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* BLOQUE LES COMMANDES PENDANT LE VOL */
+
+#game-screen.transitioning #profile-button,
+#game-screen.transitioning #touch-controls,
+#game-screen.transitioning #interaction-message,
+#game-screen.transitioning #dialogue-box {
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   CINÉMATIQUE FINALE — PALETTE DE COULEURS
+   ======================================== */
+
+:root {
+    --ending-sky: #6587dd;
+    --ending-horizon: #ffd1a3;
+    --ending-ground: #ba739c;
+
+    --ending-yellow: #fff081;
+    --ending-white: #fffdf6;
+    --ending-outline: #29243b;
+
+    --ending-panel: #fff9ee;
+    --ending-selection: #ffe18a;
+
+    --ending-pink: #ff83ac;
+    --ending-blue: #83def3;
+}
+
+
+/* ==========================
+   TRANSITION LUMINEUSE FINALE
+   ========================== */
+
+#ending-flash {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: white;
+
+    opacity: 0;
+
+    z-index: 500;
+
+    pointer-events: none;
+}
+
+#ending-flash.active {
+    animation: endingFlash 1.6s ease-in-out forwards;
+}
+
+@keyframes endingFlash {
+    0% {
+        opacity: 0;
+    }
+
+    40%,
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* ======================
+   ÉCRAN FINAL PLEIN ÉCRAN
+   ====================== */
+
+#ending-screen {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: var(--ending-sky);
+
+    color: var(--ending-white);
+
+    z-index: 200;
+
+    isolation: isolate;
+}
+
+#ending-screen.active {
+    display: block;
+}
+
+
+/* ==========================
+   ARRIÈRE-PLAN DE CINÉMATIQUE
+   ========================== */
+
+#ending-background {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        var(--ending-sky) 0%,
+        #96a9ec 28%,
+        #d3b3df 48%,
+        var(--ending-horizon) 75%,
+        var(--ending-ground) 100%
+    );
+
+    z-index: 0;
+}
+
+#ending-background::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.06) 1px,
+            transparent 1px
+        );
+
+    background-size: 100% 4px;
+
+    pointer-events: none;
+}
+
+
+/* ====================
+   RAYONS DE LUMIÈRE
+   ==================== */
+
+#ending-light {
+    position: absolute;
+
+    top: 35%;
+    left: 50%;
+
+    width: 180vmax;
+    height: 180vmax;
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.18) 0deg 12deg,
+        transparent 12deg 30deg
+    );
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0.75;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+#ending-screen.active #ending-light {
+    animation: endingLightRotation 45s linear infinite;
+}
+
+@keyframes endingLightRotation {
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+
+/* =====================
+   ÉTOILES ET CONFETTIS
+   ===================== */
+
+#ending-particles {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.ending-particle {
+    position: absolute;
+
+    top: -30px;
+
+    width: var(--particle-size, 8px);
+    height: var(--particle-size, 8px);
+
+    background-color: var(--particle-color, #fff081);
+
+    image-rendering: pixelated;
+
+    animation:
+        endingConfettiFall
+        var(--particle-duration, 5s)
+        linear
+        var(--particle-delay, 0s)
+        infinite;
+}
+
+@keyframes endingConfettiFall {
+    0% {
+        transform:
+            translate(0, -30px)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(
+                var(--particle-drift, 60px),
+                110dvh
+            )
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ÉTOILES PIXELISÉES */
+
+.ending-star {
+    position: absolute;
+
+    width: var(--star-size, 18px);
+    height: var(--star-size, 18px);
+
+    background-color: #fffbed;
+
+    clip-path: polygon(
+        40% 0%,
+        60% 0%,
+        60% 30%,
+        70% 30%,
+        70% 40%,
+        100% 40%,
+        100% 60%,
+        70% 60%,
+        70% 70%,
+        60% 70%,
+        60% 100%,
+        40% 100%,
+        40% 70%,
+        30% 70%,
+        30% 60%,
+        0% 60%,
+        0% 40%,
+        30% 40%,
+        30% 30%,
+        40% 30%
+    );
+
+    animation:
+        endingStarTwinkle
+        2.5s
+        ease-in-out
+        var(--star-delay, 0s)
+        infinite;
+}
+
+@keyframes endingStarTwinkle {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   CONTENU DE LA CINÉMATIQUE
+   ========================= */
+
+#ending-content {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-y: auto;
+
+    z-index: 5;
+}
+
+
+/* ====================
+   MESSAGE DE VICTOIRE
+   ==================== */
+
+#ending-achievement {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    width: min(100%, 700px);
+
+    margin-top: auto;
+
+    opacity: 0;
+}
+
+#ending-achievement p {
+    flex-shrink: 0;
+
+    color: var(--ending-yellow);
+
+    font-size: clamp(13px, 2.3vw, 22px);
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    text-shadow:
+        2px 2px 0 var(--ending-outline),
+        -1px -1px 0 var(--ending-outline);
+}
+
+.achievement-line {
+    flex: 1;
+
+    height: 4px;
+
+    background-color: var(--ending-yellow);
+
+    box-shadow: 2px 2px 0 var(--ending-outline);
+}
+
+#ending-screen.victory #ending-achievement {
+    animation: endingAchievementAppear 0.65s ease-out forwards;
+}
+
+@keyframes endingAchievementAppear {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-15px)
+            scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================
+   SCÈNE DU PERSONNAGE
+   ===================== */
+
+#ending-character-stage {
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: min(90vw, 520px);
+
+    height: clamp(
+        210px,
+        43dvh,
+        430px
+    );
+
+    margin-top: 15px;
+    margin-bottom: 15px;
+
+    opacity: 0;
+
+    transform: scale(0.7);
+}
+
+#ending-screen.character-visible #ending-character-stage {
+    animation: endingCharacterAppear 0.8s ease-out forwards;
+}
+
+@keyframes endingCharacterAppear {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* HALO LUMINEUX DERRIÈRE LE PERSONNAGE */
+
+#ending-character-glow {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 90%;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 230, 0.95),
+        rgba(255, 228, 140, 0.5) 35%,
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+#ending-screen.character-visible #ending-character-glow {
+    animation: endingGlowPulse 4s ease-in-out infinite;
+}
+
+@keyframes endingGlowPulse {
+    0%,
+    100% {
+        opacity: 0.65;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.08);
+    }
+}
+
+
+/* OMBRE DU PERSONNAGE */
+
+#ending-character-shadow {
+    position: absolute;
+
+    bottom: 5px;
+    left: 50%;
+
+    width: 36%;
+    height: 18px;
+
+    background-color: rgba(50, 25, 50, 0.22);
+
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1;
+}
+
+
+/* SPRITES DE ROTATION */
+
+#ending-player {
+    position: relative;
+
+    display: block;
+
+    width: 80%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    image-rendering: pixelated;
+
+    transform-origin: center bottom;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+/* PETITE ANIMATION DE VICTOIRE */
+
+#ending-screen.victory #ending-player {
+    animation: endingVictoryBounce 0.8s ease-out;
+}
+
+@keyframes endingVictoryBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    20% {
+        transform: translateY(0) scaleY(0.94);
+    }
+
+    45% {
+        transform: translateY(-20px);
+    }
+
+    65% {
+        transform: translateY(0);
+    }
+
+    80% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* ==================
+   TITRE DE LA FIN
+   ================== */
+
+#ending-title-container {
+    position: relative;
+
+    width: min(100%, 1000px);
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+}
+
+#ending-screen.title-visible #ending-title-container {
+    animation: endingTitleAppear 0.85s ease-out forwards;
+}
+
+#ending-chapter {
+    margin-bottom: 10px;
+
+    font-size: clamp(13px, 2vw, 22px);
+
+    letter-spacing: 5px;
+    font-weight: bold;
+
+    color: var(--ending-white);
+
+    text-shadow: 2px 2px 0 var(--ending-outline);
+}
+
+#ending-title {
+    font-size: clamp(25px, 5vw, 65px);
+
+    font-weight: 900;
+    line-height: 1.15;
+
+    letter-spacing: 1px;
+
+    color: var(--ending-yellow);
+
+    -webkit-text-stroke: 1px var(--ending-outline);
+
+    text-shadow:
+        2px 2px 0 var(--ending-outline),
+        4px 4px 0 var(--ending-outline),
+        6px 6px 0 rgba(41, 36, 59, 0.35);
+}
+
+#ending-subtitle {
+    margin-top: 15px;
+
+    font-size: clamp(12px, 2vw, 18px);
+
+    line-height: 1.5;
+
+    font-weight: bold;
+
+    color: var(--ending-white);
+
+    text-shadow: 2px 2px 0 var(--ending-outline);
+}
+
+@keyframes endingTitleAppear {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ===================
+   MENU FINAL DU JEU
+   =================== */
+
+#ending-menu {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: min(100%, 470px);
+
+    padding: 12px;
+
+    margin-bottom: auto;
+
+    background-color: var(--ending-panel);
+
+    border: 4px solid var(--ending-outline);
+
+    box-shadow:
+        inset 0 0 0 3px #d7c7bb,
+        5px 5px 0 rgba(41, 36, 59, 0.85);
+
+    color: var(--ending-outline);
+
+    opacity: 0;
+}
+
+#ending-screen.menu-visible #ending-menu {
+    animation: endingMenuAppear 0.5s ease-out forwards;
+}
+
+@keyframes endingMenuAppear {
+    from {
+        opacity: 0;
+
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ===================
+   OPTIONS DU MENU RPG
+   =================== */
+
+.ending-menu-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    border: 2px solid transparent;
+
+    background-color: transparent;
+
+    color: var(--ending-outline);
+
+    font-family: inherit;
+
+    font-size: clamp(12px, 1.8vw, 16px);
+    font-weight: bold;
+
+    text-align: left;
+
+    touch-action: manipulation;
+}
+
+.ending-menu-button:hover,
+.ending-menu-button.selected,
+.ending-menu-button:focus-visible {
+    background-color: var(--ending-selection);
+
+    border-color: var(--ending-outline);
+
+    outline: none;
+}
+
+.ending-menu-button:active {
+    transform: translateY(2px);
+}
+
+.ending-menu-button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    background-color: transparent;
+
+    border-color: transparent;
+}
+
+.ending-menu-button:disabled .ending-cursor {
+    visibility: hidden;
+}
+
+
+/* APPARITION SUCCESSIVE DES OPTIONS */
+
+#ending-screen.menu-visible .ending-menu-button {
+    animation: endingOptionAppear 0.3s ease-out both;
+}
+
+#ending-screen.menu-visible .ending-menu-button:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+#ending-screen.menu-visible .ending-menu-button:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+#ending-screen.menu-visible .ending-menu-button:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#ending-screen.menu-visible .ending-menu-button:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+#ending-screen.menu-visible .ending-menu-button:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+@keyframes endingOptionAppear {
+    from {
+        opacity: 0;
+
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+}
+
+#ending-screen.menu-visible .ending-menu-button:disabled {
+    animation: none;
+
+    opacity: 0.45;
+}
+
+
+/* =====================
+   CURSEUR DU MENU FINAL
+   ===================== */
+
+.ending-cursor {
+    display: inline-block;
+
+    width: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--ending-outline);
+
+    visibility: hidden;
+}
+
+.ending-menu-button:hover .ending-cursor,
+.ending-menu-button.selected .ending-cursor,
+.ending-menu-button:focus-visible .ending-cursor {
+    visibility: visible;
+
+    animation: endingCursorMove 0.6s ease-in-out infinite;
+}
+
+@keyframes endingCursorMove {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+#ending-controls {
+    margin-top: 5px;
+
+    padding-top: 12px;
+
+    border-top: 2px dotted #ad9f99;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    line-height: 1.5;
+}
+
+
+/* =================================
+   MISE EN PAGE APRÈS LA CINÉMATIQUE
+   ================================= */
+
+/* Sur ordinateur, le personnage se décale
+   vers la gauche lorsque le menu apparaît. */
+
+@media screen and (min-width: 850px)
+and (min-height: 550px) {
+
+    #ending-screen.menu-visible #ending-content {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        grid-template-rows:
+            auto
+            1fr
+            auto;
+
+        align-items: center;
+
+        column-gap: 30px;
+
+        width: min(100%, 1150px);
+
+        margin: 0 auto;
+
+        padding: 30px;
+    }
+
+    #ending-screen.menu-visible #ending-achievement {
+        grid-column: 1 / -1;
+
+        grid-row: 1;
+
+        margin: 0 auto;
+    }
+
+    #ending-screen.menu-visible #ending-character-stage {
+        grid-column: 1;
+
+        grid-row: 2;
+
+        width: 100%;
+
+        height: clamp(
+            260px,
+            52dvh,
+            480px
+        );
+
+        margin: 0;
+    }
+
+    #ending-screen.menu-visible #ending-menu {
+        grid-column: 2;
+
+        grid-row: 2;
+
+        margin: 0;
+
+        justify-self: center;
+    }
+
+    #ending-screen.menu-visible #ending-title-container {
+        grid-column: 1 / -1;
+
+        grid-row: 3;
+
+        margin: 0 auto;
+    }
+}
+
+
+/* ==========================
+   FENÊTRES DE CONTACT
+   ET DE PRÉSENTATION PROJETS
+   ========================== */
+
+#contact-modal,
+#projects-modal {
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(94vw, 650px);
+
+    max-height: 90dvh;
+
+    padding: 8px;
+
+    overflow-y: auto;
+
+    background-color: var(--ending-panel);
+
+    color: var(--ending-outline);
+
+    border: 4px solid var(--ending-outline);
+
+    box-shadow:
+        inset 0 0 0 3px #d7c7bb,
+        6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+
+#contact-modal::backdrop,
+#projects-modal::backdrop {
+    background-color: rgba(25, 20, 40, 0.75);
+}
+
+.ending-window {
+    position: relative;
+
+    padding: 45px 18px 20px;
+}
+
+.ending-window h2 {
+    margin-bottom: 20px;
+
+    font-size: clamp(19px, 3vw, 27px);
+
+    font-weight: 900;
+
+    text-align: center;
+
+    line-height: 1.3;
+}
+
+.ending-close-button {
+    position: absolute;
+
+    top: 5px;
+    right: 5px;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: var(--ending-white);
+
+    border: 3px solid var(--ending-outline);
+
+    color: var(--ending-outline);
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.ending-close-button:hover {
+    background-color: var(--ending-selection);
+}
+
+
+/* =====================
+   FORMULAIRE DE CONTACT
+   ===================== */
+
+.contact-intro {
+    margin-bottom: 25px;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+#contact-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.contact-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.contact-field label {
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 12px;
+
+    border: 2px solid var(--ending-outline);
+
+    background-color: #ffffff;
+
+    color: var(--ending-outline);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    border-radius: 0;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    outline: 3px solid var(--ending-selection);
+}
+
+.contact-field textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+#contact-submit {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 14px;
+
+    background-color: var(--ending-selection);
+
+    border: 3px solid var(--ending-outline);
+
+    box-shadow: 3px 3px 0 var(--ending-outline);
+
+    color: var(--ending-outline);
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+#contact-submit:hover:not(:disabled) {
+    background-color: var(--ending-yellow);
+}
+
+#contact-submit:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+#contact-status {
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =====================
+   JOURNAL DES PROJETS
+   ===================== */
+
+#projects-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.project-card {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    border: 3px solid var(--ending-outline);
+
+    background-color: #fffdf7;
+
+    box-shadow: 3px 3px 0 #d7c7bb;
+}
+
+.project-number {
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #75626b;
+}
+
+.project-card h3 {
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+.project-card p {
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.project-technologies {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+}
+
+.project-link {
+    align-self: flex-start;
+
+    min-height: 40px;
+
+    margin-top: 5px;
+
+    padding: 10px 15px;
+
+    background-color: var(--ending-selection);
+
+    border: 2px solid var(--ending-outline);
+
+    box-shadow: 2px 2px 0 var(--ending-outline);
+
+    color: var(--ending-outline);
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.project-link:hover:not(:disabled) {
+    background-color: var(--ending-yellow);
+}
+
+.project-link:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================
+   ÉLÉMENTS DE DÉCOR DYNAMIQUE
+   ========================== */
+
+.decor-object {
+    position: absolute;
+
+    object-fit: fill;
+
+    image-rendering: pixelated;
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 1;
 }
 
 
@@ -881,6 +2432,26 @@ button {
 
     .profile-header {
         padding: 10px;
+    }
+
+    #ending-content {
+        padding: 20px 15px;
+    }
+
+    #ending-character-stage {
+        height: clamp(
+            180px,
+            32dvh,
+            320px
+        );
+    }
+
+    #ending-title {
+        font-size: clamp(25px, 6vw, 45px);
+    }
+
+    #ending-menu {
+        width: min(100%, 470px);
     }
 }
 
@@ -934,13 +2505,11 @@ button {
 
     #start-button {
         margin-top: 20px;
-
         width: 90%;
     }
 
     #profile-modal {
         width: 95vw;
-
         padding: 8px;
     }
 
@@ -949,7 +2518,6 @@ button {
         left: 10px;
 
         gap: 5px;
-
         padding: 6px 8px;
 
         font-size: 12px;
@@ -966,6 +2534,79 @@ button {
         width: calc(100% - 24px);
 
         border-width: 4px;
+    }
+
+    .flight-route {
+        gap: 10px;
+    }
+
+    /* Écran final */
+
+    #ending-content {
+        padding: 15px 12px;
+    }
+
+    #ending-achievement {
+        gap: 8px;
+    }
+
+    #ending-achievement p {
+        font-size: 12px;
+
+        letter-spacing: 1px;
+    }
+
+    #ending-character-stage {
+        height: clamp(
+            150px,
+            29dvh,
+            260px
+        );
+
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    #ending-title-container {
+        margin-bottom: 15px;
+    }
+
+    #ending-title {
+        font-size: clamp(24px, 7vw, 35px);
+
+        text-shadow:
+            2px 2px 0 var(--ending-outline),
+            3px 3px 0 var(--ending-outline);
+    }
+
+    #ending-chapter {
+        font-size: 12px;
+
+        letter-spacing: 3px;
+    }
+
+    #ending-subtitle {
+        margin-top: 10px;
+
+        font-size: 12px;
+    }
+
+    #ending-menu {
+        padding: 7px;
+
+        gap: 4px;
+    }
+
+    .ending-menu-button {
+        padding: 8px;
+
+        font-size: 12px;
+
+        gap: 7px;
+    }
+
+    .ending-window {
+        padding: 45px 10px 15px;
     }
 }
 
@@ -994,12 +2635,16 @@ button {
         );
     }
 
-    /* Cache le joystick pendant un dialogue,
-       mais conserve le bouton E. */
-
     #game-screen.dialogue-open #joystick {
         visibility: hidden;
         pointer-events: none;
+    }
+
+    /* Pas besoin des instructions clavier
+       lorsque le joueur utilise le tactile. */
+
+    #ending-controls {
+        display: none;
     }
 }
 
@@ -1031,6 +2676,52 @@ button {
         padding-top: 10px;
         padding-bottom: 10px;
     }
+
+    .flight-chapter {
+        bottom: 5%;
+    }
+
+    .flight-chapter h2 {
+        font-size: 24px;
+        margin-bottom: 6px;
+    }
+
+    .flight-chapter p {
+        margin-bottom: 5px;
+    }
+
+    #flight-plane {
+        width: min(24vw, 220px);
+    }
+
+    /* Cinématique finale */
+
+    #ending-character-stage {
+        height: 180px;
+
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    #ending-content {
+        padding: 12px;
+    }
+
+    #ending-title {
+        font-size: 25px;
+    }
+
+    #ending-title-container {
+        margin-bottom: 12px;
+    }
+
+    #ending-subtitle {
+        margin-top: 8px;
+    }
+
+    #ending-menu {
+        margin-bottom: 15px;
+    }
 }
 
 
@@ -1038,11 +2729,11 @@ button {
    APPAREILS TACTILES PAYSAGE
    ========================== */
 
-@media (any-pointer: coarse) and (orientation: landscape) {
+@media (any-pointer: coarse)
+and (orientation: landscape) {
 
     #touch-controls {
         height: 120px;
-
         padding: 8px 18px;
     }
 
@@ -1065,7 +2756,6 @@ button {
         bottom: 12px;
 
         width: calc(100% - 220px);
-
         max-height: 75%;
     }
 
@@ -1084,5 +2774,50 @@ button {
     .menu-cursor,
     #quest-arrow svg {
         animation: none;
+    }
+
+    #flight-screen.active,
+    #flight-screen.active #flight-plane,
+    #flight-screen.active .flight-cloud,
+    #flight-screen.active .flight-route-line::after,
+    #flight-screen.active .flight-chapter {
+        animation: none;
+    }
+
+    #flight-screen.active .flight-chapter {
+        opacity: 1;
+    }
+
+    /* Désactivation des animations finales
+       si le système demande moins de mouvements. */
+
+    #ending-flash.active,
+    #ending-screen.active #ending-light,
+    #ending-screen.character-visible #ending-character-glow,
+    #ending-screen.victory #ending-player,
+    .ending-particle,
+    .ending-star,
+    .ending-cursor {
+        animation: none;
+    }
+
+    #ending-particles {
+        display: none;
+    }
+
+    #ending-screen.character-visible #ending-character-stage,
+    #ending-screen.victory #ending-achievement,
+    #ending-screen.title-visible #ending-title-container,
+    #ending-screen.menu-visible #ending-menu,
+    #ending-screen.menu-visible .ending-menu-button {
+        animation: none;
+
+        opacity: 1;
+
+        transform: none;
+    }
+
+    #ending-screen.menu-visible .ending-menu-button:disabled {
+        opacity: 0.45;
     }
 }
