@@ -2112,7 +2112,7 @@ document.addEventListener("keydown", function (event) {
 
     // F2 mode debug
 
-    if (key === "F2") {
+    if (key === "F2" && DEBUG_COLLISIONS) {
         event.preventDefault();
 
         if (!event.repeat) {
@@ -3516,7 +3516,7 @@ function restartAdventure() {
 
 // MODE DEBUG, TEST DE LA CINEMATIQUE
 
-const DEBUG_ENDING = true;
+const DEBUG_ENDING = false;
 
 
 // touche F = lancer directement fin du jeu
