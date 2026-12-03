@@ -30,7 +30,7 @@ button {
 }
 
 
-/* ÉCRAN DE DÉMARRAGE */
+/*ECRAN DE DÉMARRAGE */
 
 #start-screen {
     width: 100%;
@@ -82,7 +82,7 @@ button {
 }
 
 
-/* FICHE DU PERSONNAGE */
+/* FICHE PERSONNAGE */
 
 #start-profile-container,
 #game-profile-container {
@@ -528,7 +528,7 @@ button {
 }
 
 
-/* FENETRE DE PROFIL */
+/* FENETRE PROFIL */
 
 #profile-modal {
     position: fixed;
@@ -1131,7 +1131,7 @@ button {
 }
 
 
-/* CINEMATIQUE FINALE (PALETTE DE COULEURS) */
+/* CINEMATIQUE FINALE (COULEURS) */
 
 :root {
     --ending-sky: #6587dd;
@@ -1215,7 +1215,7 @@ button {
 }
 
 
-/* ARRIERE PLAN DE CINEMATIQUE */
+/* ARRIERE PLAN CINEMATIQUE */
 
 #ending-background {
     position: absolute;
@@ -1300,7 +1300,7 @@ button {
 }
 
 
-/* ÉTOILES ET CONFETTIS */
+/* ETOILES ET CONFETTIS */
 
 #ending-particles {
     position: absolute;
@@ -1419,7 +1419,7 @@ button {
 }
 
 
-/* CONTENU DE LA CINEMATIQUE */
+/* CONTENU CINEMATIQUE */
 
 #ending-content {
     position: relative;
@@ -1506,7 +1506,7 @@ button {
 }
 
 
-/* SCENE DU PERSONNAGE */
+/* SCENE DU PERSO */
 
 #ending-character-stage {
     position: relative;
@@ -1969,10 +1969,10 @@ button {
 }
 
 
-/* MISE EN PAGE APRÈS LA CINEMATIQUE */
+/* MISE EN PAGE APRES LA CIN */
 
 /* sur ordinateur le personnage se décale
-   vers la gauche quand le menu apparait. */
+   vers la gauche quand le menu apparait */
 
 @media screen and (min-width: 850px)
 and (min-height: 550px) {
@@ -2044,7 +2044,7 @@ and (min-height: 550px) {
 }
 
 
-/* FENETRES CONTACT ET PRÉSENTATION PROJETS */
+/* FENETRES CONTACT ET PRESENTATION PROJETS */
 
 #contact-modal,
 #projects-modal {
@@ -2319,7 +2319,7 @@ and (min-height: 550px) {
 }
 
 
-/* ELEMENTS DE DÉCOR DYNAMIQUE */
+/* ELEMENTS DE DECOR DYN */
 
 .decor-object {
     position: absolute;
@@ -2673,7 +2673,7 @@ and (orientation: landscape) {
 }
 
 
-/* ACCESSIBILITÉ */
+/* ACCESSIBILITE */
 
 @media (prefers-reduced-motion: reduce) {
 
