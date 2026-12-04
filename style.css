@@ -2726,3 +2726,23 @@ and (orientation: landscape) {
         opacity: 0.45;
     }
 }
+
+/* Lien de dl du CV */
+
+.download-cv-link {
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    color: #304b66;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.download-cv-link:hover {
+    color: #172f49;
+}
