@@ -685,12 +685,7 @@ const niceQuests = [
         name: "Aéroport Nice Côte d'Azur",
         visited: false,
 
-        collision: {
-            left: 95,
-            right: 425,
-            top: 145,
-            bottom: 345
-        },
+        collision: null,
 
         interaction: {
             left: 200,
@@ -720,12 +715,7 @@ const niceQuests = [
         name: "Maison — Antibes",
         visited: false,
 
-        collision: {
-            left: 695,
-            right: 1040,
-            top: 155,
-            bottom: 375
-        },
+        collision: null,
 
         interaction: {
             left: 780,
@@ -754,12 +744,7 @@ const niceQuests = [
         name: "EPITECH Nice",
         visited: false,
 
-        collision: {
-            left: 100,
-            right: 430,
-            top: 525,
-            bottom: 735
-        },
+        collision: null,
 
         interaction: {
             left: 180,
@@ -887,12 +872,7 @@ const niceQuests = [
         name: "Établissement mystère",
         visited: false,
 
-        collision: {
-            left: 850,
-            right: 1130,
-            top: 500,
-            bottom: 735
-        },
+        collision: null,
 
         interaction: {
             left: 900,
@@ -1021,7 +1001,6 @@ const niceDecorCollisions = [
     { left: 1091, right: 1197, top: 700, bottom: 797 },
     { left: 1032, right: 1196, top: 314, bottom: 495 },
     { left: 294, right: 885, top: 1160, bottom: 1310 },
-    { left: 713, right: 723, top: 613, bottom: 628 },
     { left: 498, right: 532, top: 556, bottom: 569 },
     { left: 665, right: 705, top: 968, bottom: 977 },
     { left: 437, right: 485, top: 968, bottom: 975 },
@@ -1048,7 +1027,48 @@ const decorModels = {
 
     buisson: {
         image: "images/Buisson.png"
+    },
+
+    palmier: {
+    image: "images/palmier.png"
+    },
+
+    palmier2: {
+    image: "images/palmier1.png"
+    },
+
+    palmier3: {
+        image: "images/palmier2.png"
+    },
+
+    palmier4: {
+        image: "images/palmier3.png"
+    },
+
+    palmier5: {
+        image: "images/palmier6.png"
+    },
+
+    palmier6: {
+        image: "images/palmier5.png"
+    },
+
+    palmier7: {
+        image: "images/palmier6.png"
+    },
+
+    chene1: {
+        image: "images/chene1.png"
+    },
+
+    chene2: {
+        image: "images/chene2.png"
+    },
+
+    chene3: {
+        image: "images/chene3.png"
     }
+
 };
 
 // DECOR DYN PARIS
@@ -1386,7 +1406,171 @@ const parisDecorObjects = [
 
 // DECOR DYN NICE
 
-const niceDecorObjects = [];
+const niceDecorObjects = [
+
+        // Palmier 1
+    {
+        id: "palmier-1",
+        type: "palmier",
+
+        x: 411,
+        y: 424,
+        width: 130,
+        height: 170,
+
+        collision: {
+            left: 454,
+            right: 518,
+            top: 552,
+            bottom: 566
+        }
+    },
+
+    // Palmier 2
+    {
+        id: "palmier-2",
+        type: "palmier2",
+
+        x: 666,
+        y: 533,
+        width: 105,
+        height: 147,
+
+        collision: {
+            left: 718,
+            right: 735,
+            top: 660,
+            bottom: 674
+        }
+    },
+
+    // Palmier 3
+    {
+        id: "palmier-3",
+        type: "palmier3",
+
+        x: 124,
+        y: 824,
+        width: 100,
+        height: 150,
+
+        collision: {
+            left: 134,
+            right: 214,
+            top: 926,
+            bottom: 968
+        }
+    },
+
+        // Palmier 4
+    {
+        id: "palmier-4",
+        type: "palmier4",
+
+        x: 363,
+        y: 846,
+        width: 100,
+        height: 140,
+
+        collision: {
+            left: 371,
+            right: 454,
+            top: 963,
+            bottom: 983
+        }
+    },
+
+        // Palmier 5
+    {
+        id: "palmier-5",
+        type: "palmier5",
+
+        x: 676,
+        y: 860,
+        width: 102,
+        height: 123,
+
+        collision: {
+            left: 718,
+            right: 749,
+            top: 977,
+            bottom: 986
+        }
+    },
+
+        // Palmier 6
+    {
+        id: "palmier-6",
+        type: "palmier6",
+
+        x: 852,
+        y: 892,
+        width: 110,
+        height: 183,
+
+        collision: {
+            left: 871,
+            right: 951,
+            top: 1034,
+            bottom: 1069
+        }
+    },
+
+        // Arbre 1
+    {
+        id: "chene-1",
+        type: "chene1",
+
+        x: 246,
+        y: 867,
+        width: 110,
+        height: 111,
+
+        collision: {
+            left: 285,
+            right: 320,
+            top: 962,
+            bottom: 974
+        }
+    },
+
+        // Arbre 2
+    {
+        id: "chene-2",
+        type: "chene2",
+
+        x: 976,
+        y: 913,
+        width: 107,
+        height: 100,
+
+        collision: {
+            left: 1015,
+            right: 1039,
+            top: 1040,
+            bottom: 1060
+        }
+    },
+
+        // Chêne 3
+    {
+        id: "chene-3",
+        type: "chene3",
+
+        x: 170,
+        y: 428,
+        width: 106,
+        height: 100,
+
+        collision: {
+            left: 211,
+            right: 238,
+            top: 534,
+            bottom: 546
+        }
+    },
+
+];
 
 let activeDecorObjects = [];
 
