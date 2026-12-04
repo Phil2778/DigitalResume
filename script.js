@@ -1080,16 +1080,16 @@ const parisDecorObjects = [
     {
         id: "lampadaire-1",
         type: "lampadaire",
-        x: 370,
+        x: 369,
         y: 274,
-        width: 16,
+        width: 17,
         height: 51,
 
         collision: {
             left: 370,
             right: 384,
-            top: 313,
-            bottom: 327
+            top: 349,
+            bottom: 350
         }
     },
 
@@ -1112,9 +1112,9 @@ const parisDecorObjects = [
     {
         id: "lampadaire-3",
         type: "lampadaire",
-        x: 371,
+        x: 368,
         y: 399,
-        width: 12,
+        width: 17,
         height: 55,
 
         collision: {
@@ -1131,7 +1131,7 @@ const parisDecorObjects = [
         x: 497,
         y: 401,
         width: 19,
-        height: 62,
+        height: 55,
 
         collision: {
             left: 497,
@@ -1144,10 +1144,10 @@ const parisDecorObjects = [
     {
         id: "lampadaire-5",
         type: "lampadaire",
-        x: 359,
-        y: 510,
-        width: 22,
-        height: 47,
+        x: 361,
+        y: 512,
+        width: 18,
+        height: 55,
 
         collision: {
             left: 360,
@@ -1160,10 +1160,10 @@ const parisDecorObjects = [
     {
         id: "lampadaire-6",
         type: "lampadaire",
-        x: 509,
-        y: 516,
-        width: 20,
-        height: 41,
+        x: 511,
+        y: 513,
+        width: 17,
+        height: 52,
 
         collision: {
             left: 511,
@@ -1191,37 +1191,6 @@ const parisDecorObjects = [
         }
     },
 
-    {
-        id: "cypres-2",
-        type: "cypres",
-        x: 335,
-        y: 243,
-        width: 24,
-        height: 58,
-
-        collision: {
-            left: 336,
-            right: 360,
-            top: 288,
-            bottom: 302
-        }
-    },
-
-    {
-        id: "cypres-3",
-        type: "cypres",
-        x: 572,
-        y: 239,
-        width: 35,
-        height: 83,
-
-        collision: {
-            left: 573,
-            right: 607,
-            top: 305,
-            bottom: 323
-        }
-    },
 
     {
         id: "cypres-4",
@@ -1242,7 +1211,7 @@ const parisDecorObjects = [
     {
         id: "cypres-5",
         type: "cypres",
-        x: 512,
+        x: 509,
         y: 443,
         width: 33,
         height: 89,
@@ -1305,21 +1274,7 @@ const parisDecorObjects = [
         }
     },
 
-    {
-        id: "fleurs-4",
-        type: "fleurs",
-        x: 508,
-        y: 384,
-        width: 58,
-        height: 41,
-
-        collision: {
-            left: 508,
-            right: 565,
-            top: 408,
-            bottom: 425
-        }
-    },
+    
 
     {
         id: "fleurs-5",
@@ -1359,9 +1314,9 @@ const parisDecorObjects = [
         id: "buisson-2",
         type: "buisson",
         x: 481,
-        y: 218,
+        y: 223,
         width: 35,
-        height: 31,
+        height: 33,
 
         collision: {
             left: 483,
