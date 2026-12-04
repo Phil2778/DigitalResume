@@ -995,32 +995,40 @@ const parisDecorCollisions = [
 
 const niceDecorCollisions = [
 
-    // piste de l'aéroport
+    { left: 100, right: 432, top: 550, bottom: 737 },
+    { left: 5, right: 583, top: 129, bottom: 351 },
+    { left: 584, right: 692, top: 130, bottom: 342 },
+    { left: 677, right: 961, top: 134, bottom: 381 },
+    { left: 465, right: 542, top: 316, bottom: 418 },
+    { left: 530, right: 592, top: 369, bottom: 418 },
+    { left: 718, right: 771, top: 445, bottom: 461 },
+    { left: 17, right: 159, top: 313, bottom: 527 },
+    { left: 6, right: 92, top: 514, bottom: 809 },
+    { left: 554, right: 634, top: 696, bottom: 742 },
+    { left: 747, right: 851, top: 530, bottom: 825 },
+    { left: 452, right: 543, top: 1023, bottom: 1071 },
+    { left: 608, right: 750, top: 1023, bottom: 1072 },
+    { left: 985, right: 1066, top: 897, bottom: 911 },
+    { left: 1017, right: 1199, top: 790, bottom: 909 },
+    { left: 1095, right: 1199, top: 901, bottom: 1025 },
+    { left: 749, right: 1199, top: 1025, bottom: 1156 },
+    { left: 8, right: 123, top: 809, bottom: 1023 },
+    { left: 7, right: 449, top: 983, bottom: 1159 },
+    { left: 954, right: 1184, top: 150, bottom: 379 },
+    { left: 990, right: 1199, top: 432, bottom: 501 },
+    { left: 926, right: 1042, top: 475, bottom: 518 },
+    { left: 851, right: 1195, top: 502, bottom: 736 },
+    { left: 1091, right: 1197, top: 700, bottom: 797 },
+    { left: 1032, right: 1196, top: 314, bottom: 495 },
+    { left: 294, right: 885, top: 1160, bottom: 1310 },
+    { left: 713, right: 723, top: 613, bottom: 628 },
+    { left: 498, right: 532, top: 556, bottom: 569 },
+    { left: 665, right: 705, top: 968, bottom: 977 },
+    { left: 437, right: 485, top: 968, bottom: 975 },
+    { left: 378, right: 418, top: 739, bottom: 762 },
+    { left: 126, right: 168, top: 737, bottom: 762 },
+    { left: 413, right: 462, top: 656, bottom: 743 }
 
-    {
-        left: 300,
-        right: 585,
-        top: 125,
-        bottom: 310
-    },
-
-    // fontaine centrale
-
-    {
-        left: 550,
-        right: 635,
-        top: 675,
-        bottom: 740
-    },
-
-    // mer
-
-    {
-        left: 0,
-        right: 1199,
-        top: 1155,
-        bottom: 1312
-    }
 ];
 
 // MODELES DES DECORS
