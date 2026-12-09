@@ -3449,7 +3449,7 @@ const portfolioLinks = {
 
     linkedin: "https://www.linkedin.com/in/philipine-langarel-2a9032252/",
 
-    cv: "documents/CV%20Philipine.pdf",
+    cv: "documents/CV_Philipine_Langarel.pdf",
 
     projects: {
 
